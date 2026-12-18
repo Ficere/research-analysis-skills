@@ -1,0 +1,13 @@
+{
+  "design": "single-batch, no randomization; dose-response observed",
+  "error_bar_definition": "SD",
+  "limitations": [
+    "Single synthetic batch; results are illustrative."
+  ],
+  "unsourced_numbers": [
+    {
+      "value": 0.05,
+      "reason": "conventional significance threshold (not used numerically)"
+    }
+  ]
+}

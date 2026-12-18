@@ -1,0 +1,44 @@
+{
+  "figure_id": "figure_c",
+  "mode": "edit",
+  "generated_at": "2026-12-18T23:32:39Z",
+  "steps": [
+    "discover_input.py: inventory",
+    "read_sources.py: table + figure inventory",
+    "Agent: work/edit_plan.json (selected elements + replacement text/attributes)",
+    "edit_svg.py: apply edits, preservation audit, PNG/PDF round-trip",
+    "finalize.py: gates + manifest + result.json"
+  ],
+  "edit_operations": [
+    {
+      "op": 0,
+      "kind": "replace_text",
+      "matched": 1,
+      "old": "Control",
+      "new": "Vehicle control"
+    },
+    {
+      "op": 1,
+      "kind": "reflow_legend",
+      "matched": 2
+    },
+    {
+      "op": 2,
+      "kind": "set_attr",
+      "matched": 2,
+      "attrs": {
+        "fill": "#009E73"
+      }
+    },
+    {
+      "op": 3,
+      "kind": "add_text",
+      "matched": 1,
+      "text": "Edited: labels + one bar colour"
+    }
+  ],
+  "changed_elements": 6,
+  "preservation_rule": "every element not selected by an operation must be byte-identical",
+  "human_confirmation_required": [],
+  "unresolved": []
+}

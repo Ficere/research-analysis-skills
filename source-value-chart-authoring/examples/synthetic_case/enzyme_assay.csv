@@ -1,0 +1,7 @@
+condition,treatment,mean_activity_U_per_mg,sd
+baseline,Control,12.4,1.1
+baseline,Treated,15.9,1.4
+24h,Control,13.1,1.3
+24h,Treated,22.8,2.0
+48h,Control,11.8,0.9
+48h,Treated,31.6,2.7

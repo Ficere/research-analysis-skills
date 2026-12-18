@@ -1,0 +1,19 @@
+group,replicate,yield_pct
+Control,1,41.28
+Control,2,42.13
+Control,3,40.28
+Control,4,41.91
+Control,5,43.05
+Control,6,42.02
+Low dose,1,50.62
+Low dose,2,45.73
+Low dose,3,47.63
+Low dose,4,46.09
+Low dose,5,45.93
+Low dose,6,47.13
+High dose,1,56.24
+High dose,2,56.64
+High dose,3,56.82
+High dose,4,60.27
+High dose,5,57.53
+High dose,6,52.61

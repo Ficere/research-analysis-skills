@@ -1,0 +1,94 @@
+{
+  "figure_id": "figure_a",
+  "mode": "create",
+  "note": "Every plotted mark maps to a source cell or an explicit aggregation over listed rows; SVG marks carry data-source/data-value attributes.",
+  "marks": [
+    {
+      "panel": "A",
+      "series": "Control",
+      "x": "baseline",
+      "y": 12.4,
+      "file": "enzyme_assay.csv",
+      "sheet": "",
+      "col": "mean_activity_U_per_mg",
+      "row": 2,
+      "cell_value": 12.4,
+      "match": true,
+      "source_label": "enzyme_assay.csv#!mean_activity_U_per_mg+r2"
+    },
+    {
+      "panel": "A",
+      "series": "Control",
+      "x": "24h",
+      "y": 13.1,
+      "file": "enzyme_assay.csv",
+      "sheet": "",
+      "col": "mean_activity_U_per_mg",
+      "row": 4,
+      "cell_value": 13.1,
+      "match": true,
+      "source_label": "enzyme_assay.csv#!mean_activity_U_per_mg+r4"
+    },
+    {
+      "panel": "A",
+      "series": "Control",
+      "x": "48h",
+      "y": 11.8,
+      "file": "enzyme_assay.csv",
+      "sheet": "",
+      "col": "mean_activity_U_per_mg",
+      "row": 6,
+      "cell_value": 11.8,
+      "match": true,
+      "source_label": "enzyme_assay.csv#!mean_activity_U_per_mg+r6"
+    },
+    {
+      "panel": "A",
+      "series": "Treated",
+      "x": "baseline",
+      "y": 15.9,
+      "file": "enzyme_assay.csv",
+      "sheet": "",
+      "col": "mean_activity_U_per_mg",
+      "row": 3,
+      "cell_value": 15.9,
+      "match": true,
+      "source_label": "enzyme_assay.csv#!mean_activity_U_per_mg+r3"
+    },
+    {
+      "panel": "A",
+      "series": "Treated",
+      "x": "24h",
+      "y": 22.8,
+      "file": "enzyme_assay.csv",
+      "sheet": "",
+      "col": "mean_activity_U_per_mg",
+      "row": 5,
+      "cell_value": 22.8,
+      "match": true,
+      "source_label": "enzyme_assay.csv#!mean_activity_U_per_mg+r5"
+    },
+    {
+      "panel": "A",
+      "series": "Treated",
+      "x": "48h",
+      "y": 31.6,
+      "file": "enzyme_assay.csv",
+      "sheet": "",
+      "col": "mean_activity_U_per_mg",
+      "row": 7,
+      "cell_value": 31.6,
+      "match": true,
+      "source_label": "enzyme_assay.csv#!mean_activity_U_per_mg+r7"
+    }
+  ],
+  "n_marks": 6,
+  "unique_sources": [
+    "enzyme_assay.csv#!mean_activity_U_per_mg+r2",
+    "enzyme_assay.csv#!mean_activity_U_per_mg+r3",
+    "enzyme_assay.csv#!mean_activity_U_per_mg+r4",
+    "enzyme_assay.csv#!mean_activity_U_per_mg+r5",
+    "enzyme_assay.csv#!mean_activity_U_per_mg+r6",
+    "enzyme_assay.csv#!mean_activity_U_per_mg+r7"
+  ]
+}

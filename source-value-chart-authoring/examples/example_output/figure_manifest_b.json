@@ -1,0 +1,64 @@
+{
+  "figure_id": "figure_b",
+  "case_id": "SYN-FIG-B",
+  "mode": "create",
+  "generated_at": "2026-12-18T23:32:39Z",
+  "files": {
+    "svg": {
+      "name": "figure_b.svg",
+      "bytes": 47300
+    },
+    "png": {
+      "name": "figure_b.png",
+      "bytes": 180810
+    },
+    "pdf": {
+      "name": "figure_b.pdf",
+      "bytes": 5480
+    }
+  },
+  "render": {
+    "figure_id": "figure_b",
+    "svg": "figure_b.svg",
+    "svg_bytes": 47300,
+    "svg_sha256": "8293103e195e4f1a6aeae7145026c7adbf2cab425dc8c3293c923615e65be308",
+    "svg_text_elements": 81,
+    "svg_data_marks": 39,
+    "width_mm": 210,
+    "height_mm": 170,
+    "canvas_units": [
+      793.7,
+      642.52
+    ],
+    "dpi": 300,
+    "font": "/System/Library/Fonts/STHeiti Medium.ttc",
+    "marks": 39,
+    "warnings": [],
+    "png": "figure_b.png",
+    "pdf": "figure_b.pdf",
+    "pdf_text_mode": "vector",
+    "png_note": "ok",
+    "png_bytes": 180810,
+    "png_sha256": "89253e58b8c7665a149507a45d0b7395897ef3e0bae1830aa973dbd7a1f93272",
+    "png_size": [
+      2480,
+      2008
+    ],
+    "png_nonwhite_ratio": 0.2998,
+    "pdf_note": "ok",
+    "pdf_bytes": 5480,
+    "pdf_sha256": "df2ff328fc4963312474210bd118a37c747f96f9bfa24ad4c2af06275aa7f16c",
+    "pdf_header_ok": true,
+    "mode": "create",
+    "svg_has_image": false,
+    "svg_data_attrs": 393,
+    "svg_source_labels": 39
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "source_marks": 72,
+  "spec_sha256": "11e943b86248304d03c61cc3ad6ec07360704170cf337334bbb405cbb78981c0"
+}

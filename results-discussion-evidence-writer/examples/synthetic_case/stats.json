@@ -1,0 +1,7 @@
+{
+  "n_per_group": 6,
+  "anova_p": 0.012,
+  "high_vs_control_p": 0.004,
+  "effect_size_d": 0.9,
+  "model": "one-way ANOVA + Welch post-hoc (synthetic)"
+}

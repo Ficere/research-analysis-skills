@@ -1,0 +1,13 @@
+sample_id,condition,replicate,max_deflection_mm,note
+co-1,control,1,1.939,synthetic
+co-2,control,2,2.019,synthetic
+co-3,control,3,2.05,synthetic
+co-4,control,4,1.974,synthetic
+co-5,control,5,1.934,synthetic
+co-6,control,6,1.997,synthetic
+tr-1,treated,1,2.274,synthetic
+tr-2,treated,2,2.305,synthetic
+tr-3,treated,3,2.189,synthetic
+tr-4,treated,4,2.185,synthetic
+tr-5,treated,5,2.285,synthetic
+tr-6,treated,6,2.274,synthetic

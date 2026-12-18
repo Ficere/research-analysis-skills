@@ -1,0 +1,33 @@
+{
+  "source_svg": "source_figure.svg",
+  "output_id": "figure_c",
+  "dpi": 200,
+  "operations": [
+    {
+      "op": "replace_text",
+      "old": "Control",
+      "new": "Vehicle control",
+      "all": true
+    },
+    {
+      "op": "reflow_legend"
+    },
+    {
+      "op": "set_attr",
+      "select": {
+        "data-source": "enzyme_assay.csv!mean_activity_U_per_mg+r7"
+      },
+      "attrs": {
+        "fill": "#009E73"
+      }
+    },
+    {
+      "op": "add_text",
+      "x": 410,
+      "y": 22,
+      "text": "Edited: labels + one bar colour",
+      "size": 8,
+      "role": "edit-note"
+    }
+  ]
+}

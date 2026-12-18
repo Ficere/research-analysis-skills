@@ -1,0 +1,13 @@
+row_label,col_label,value
+Gene A,0h,1.07
+Gene A,6h,1.75
+Gene A,12h,2.33
+Gene A,24h,2.96
+Gene B,0h,1.36
+Gene B,6h,2.12
+Gene B,12h,2.79
+Gene B,24h,3.57
+Gene C,0h,1.76
+Gene C,6h,2.68
+Gene C,12h,3.27
+Gene C,24h,4.1

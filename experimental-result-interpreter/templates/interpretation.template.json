@@ -1,0 +1,81 @@
+{
+  "case_id": "<copy from work/inventory.json case_id>",
+  "status": "ok",
+  "summary": "<one paragraph; only claims grounded in fact_refs>",
+  "trends": [
+    {
+      "id": "TR-01",
+      "statement": "<metric> moves from <first> to <last> (slope <value>, n=<n>)",
+      "metric": "<copy fact.metric>",
+      "direction": "increasing",
+      "magnitude": "<slope / difference>",
+      "confidence": "moderate",
+      "basis": {
+        "range": "<index range and n; e.g. time 0-120 s, n=61 per trace>",
+        "groups": "<which groups/rows included or excluded>",
+        "method": "<Theil-Sen slope + Spearman + OLS; or group comparison>"
+      },
+      "fact_refs": ["F-0000"],
+      "unsourced_numbers": []
+    }
+  ],
+  "anomalies": [
+    {
+      "id": "AN-01",
+      "dimension": "group",
+      "object": "<file#sheet!column/group=value@index=value or row N>",
+      "statement": "<what is anomalous and how far from normal>",
+      "rule": "<robust rule copied from the anomaly fact / SOP>",
+      "threshold": "<e.g. modified z > 3.5 or SOP threshold>",
+      "confidence": "moderate",
+      "fact_refs": ["F-0000"],
+      "unsourced_numbers": []
+    }
+  ],
+  "causes": [
+    {
+      "id": "CA-01",
+      "rank": 1,
+      "statement": "<candidate cause, association wording unless controlled contrast exists>",
+      "supporting_evidence": ["F-0000"],
+      "counter_evidence": ["<evidence against, or what this input cannot exclude>"],
+      "testable_prediction": "<what a next experiment would show if this cause holds>",
+      "confounders": ["batch", "run order", "instrument drift"],
+      "confidence": "low",
+      "is_causal_claim": false
+    }
+  ],
+  "verification": [
+    {
+      "id": "VF-01",
+      "action": "<re-open raw export / check QC log / repeat with blank ...>",
+      "object": "<sample/batch/trace/row>",
+      "file_or_field": "<file#sheet!column, or instrument raw export / batch record field>",
+      "expected": "<what should be seen if the record is correct>",
+      "decision_rule": "<if X -> keep and proceed; if not -> correct and re-run analyze.py>",
+      "blocking": true,
+      "fact_refs": ["F-0000"]
+    }
+  ],
+  "next_experiments": [
+    {
+      "id": "NX-01",
+      "change": "<what to change in the next round>",
+      "rationale": "<which gap/cause this tests>",
+      "expected": "<predicted outcome under the leading candidate>",
+      "control": "<parallel control/blank/standard/batch>",
+      "fact_refs": ["F-0000"]
+    }
+  ],
+  "coverage": {
+    "hypothesis_variables": {"status": "covered", "evidence": "<variables and source columns>", "fact_refs": ["F-0000"]},
+    "controls": {"status": "gap", "evidence": "<no blank/control in input -> batch effects cannot be excluded>", "fact_refs": []},
+    "equipment_materials": {"status": "unknown", "evidence": "<instrument/lot not provided>", "fact_refs": []},
+    "time_cost": {"status": "not_applicable", "evidence": "<no schedule/cost data>", "fact_refs": []},
+    "parameter_range": {"status": "covered", "evidence": "<min/max/IQR of inputs>", "fact_refs": ["F-0000"]},
+    "risk_anomaly": {"status": "covered", "evidence": "<auto candidates reviewed; reported anomalies>", "fact_refs": ["F-0000"]}
+  },
+  "limitations": ["<what cannot be concluded from this input>"],
+  "uncertainties": ["<threshold/unit/method ambiguities kept>"],
+  "sources": [{"file": "<file>", "role": "<raw_traces|workbook|metrics_json|paper|protocol|instrument_log|code|figure>", "notes": "<what was used>"}]
+}

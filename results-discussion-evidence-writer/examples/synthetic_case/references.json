@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "authors": "Smith, J., & Lee, K.",
+      "year": 2020,
+      "title": "Dose-dependent yield gains in microbial culture",
+      "journal": "J. Synth. Biol.",
+      "doi": "10.0000/syn.2020.1"
+    },
+    {
+      "authors": "Jones, A.",
+      "year": 2021,
+      "title": "No yield effect of the same additive in a different strain",
+      "journal": "J. Synth. Biol.",
+      "doi": "10.0000/syn.2021.2"
+    },
+    {
+      "authors": "Patel, R., & Chen, M.",
+      "year": 2019,
+      "title": "Batch-to-batch variability in shake-flask yield assays",
+      "journal": "Synth. Methods",
+      "doi": "10.0000/syn.2019.3"
+    }
+  ]
+}

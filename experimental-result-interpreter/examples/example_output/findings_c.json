@@ -1,0 +1,156 @@
+{
+  "schema": "experimental-result-interpretation/v1",
+  "case_id": "SYN-C",
+  "status": "ok",
+  "summary": "Synthetic C case: one trend, one anomaly, one ranked cause candidate, one verification step and one follow-up experiment, all tied to computed facts with source locators.",
+  "trends": [
+    {
+      "id": "TR-01",
+      "statement": "cefixime_conc_ug_mL vs time_h moves from 49.59 to 13.74 (slope -2.93, n=62)",
+      "metric": "cefixime_conc_ug_mL vs time_h",
+      "direction": "decreasing",
+      "magnitude": "-2.93",
+      "confidence": "moderate",
+      "basis": {
+        "range": "n=62 points in cefixime_workbook.xlsx",
+        "groups": "x=time_h, n=62, Theil-Sen slope=-2.927, Spearman rho=-0.9527, OLS R2=0.7831, first=49.59, last=13.74, change=-35.85 (-72",
+        "method": "Theil-Sen slope, Spearman rho, OLS"
+      },
+      "fact_refs": [
+        "F-0011"
+      ]
+    }
+  ],
+  "anomalies": [
+    {
+      "id": "AN-01",
+      "dimension": "group",
+      "object": "cefixime_conc_ug_mL by batch over time_h",
+      "statement": "cefixime_conc_ug_mL group-by-index cell anomaly: 1.00 flagged item(s) among n=6",
+      "rule": "cell mean vs median of groups at the same index, >3 pooled within-group SD",
+      "threshold": "batch=B3 at time_h=24: mean=14.37 (n=3) vs median of other groups=3.023, pooled ",
+      "unsourced_numbers": [
+        {
+          "value": 3.5,
+          "reason": "pre-specified robust z threshold (not a data value)"
+        }
+      ],
+      "fact_refs": [
+        "F-0014"
+      ],
+      "confidence": "moderate"
+    }
+  ],
+  "causes": [
+    {
+      "id": "CA-01",
+      "rank": 1,
+      "statement": "The pattern is consistent with a batch/group-level or recording effect on cefixime_conc_ug_mL group-by-index cell anomaly",
+      "supporting_evidence": [
+        "F-0014",
+        "F-0019"
+      ],
+      "counter_evidence": [
+        "No independent instrument log or repeat acquisition is present in this synthetic input, so a biological cause cannot be excluded"
+      ],
+      "testable_prediction": "Re-acquiring the same object on the same instrument should reproduce the deviation if it is an acquisition artefact; it should vanish if it was a one-off handling error",
+      "confounders": [
+        "batch identity",
+        "run order",
+        "instrument drift"
+      ],
+      "confidence": "low",
+      "is_causal_claim": false
+    }
+  ],
+  "verification": [
+    {
+      "id": "VF-01",
+      "action": "Re-open cefixime_workbook.xlsx and re-check the flagged object against the raw instrument export",
+      "object": "cefixime_conc_ug_mL group-by-index cell anomaly",
+      "file_or_field": "cefixime_workbook.xlsx#cefixime_conc_ug_mL by batch over time_h",
+      "expected": "Flagged value reproduces from the raw export and matches the QC log entry for that batch/run",
+      "decision_rule": "If it reproduces -> keep as real anomaly and proceed to next experiment; if not -> correct the extraction and re-run analyze.py",
+      "blocking": true,
+      "fact_refs": [
+        "F-0014"
+      ]
+    }
+  ],
+  "next_experiments": [
+    {
+      "id": "NX-01",
+      "change": "Repeat the flagged condition with an additional independent batch and an extra blank/control at the same time point",
+      "rationale": "Separates batch/preparation effects from the measured effect and tests the candidate cause",
+      "expected": "Deviation persists only for the originally flagged batch/object if it is real; otherwise it disappears across batches",
+      "control": "Same vehicle/control and reference standard run in parallel on the same instrument",
+      "fact_refs": [
+        "F-0014"
+      ]
+    }
+  ],
+  "coverage": {
+    "hypothesis_variables": {
+      "status": "covered",
+      "evidence": "Analysed variables come from cefixime_workbook.xlsx; trend/group facts cite columns and units.",
+      "fact_refs": [
+        "F-0011"
+      ]
+    },
+    "controls": {
+      "status": "covered",
+      "evidence": "Control-like labels found and contrasted: response group=blank vs control (control)",
+      "fact_refs": [
+        "F-0019"
+      ]
+    },
+    "equipment_materials": {
+      "status": "unknown",
+      "evidence": "Instrument and material lot identifiers are not provided in the synthetic input.",
+      "fact_refs": []
+    },
+    "time_cost": {
+      "status": "not_applicable",
+      "evidence": "No schedule or cost data in the synthetic input.",
+      "fact_refs": []
+    },
+    "parameter_range": {
+      "status": "covered",
+      "evidence": "Numeric ranges summarised per column (min/max/IQR).",
+      "fact_refs": [
+        "F-0011"
+      ]
+    },
+    "risk_anomaly": {
+      "status": "covered",
+      "evidence": "5 auto-detected anomaly candidates reviewed; one reported with rule and threshold.",
+      "fact_refs": [
+        "F-0014"
+      ]
+    }
+  },
+  "limitations": [
+    "Synthetic self-check input only — not a hidden platform case.",
+    "Single realisation; no repeats across instruments.",
+    "Welch contrasts are screening only and ignore pseudo-replication."
+  ],
+  "uncertainties": [
+    "Detection thresholds are defaults (|z|>3.5); confirm with domain SOP.",
+    "Units are parsed from headers; unlabelled columns treated as unitless."
+  ],
+  "sources": [
+    {
+      "file": "cefixime_workbook.xlsx",
+      "role": "table",
+      "notes": "4798 bytes"
+    }
+  ],
+  "decision_summary": {
+    "conclusion_strength": "",
+    "causal_claims": [],
+    "unresolved": [
+      "Detection thresholds are defaults (|z|>3.5); confirm with domain SOP.",
+      "Units are parsed from headers; unlabelled columns treated as unitless."
+    ]
+  }
+}

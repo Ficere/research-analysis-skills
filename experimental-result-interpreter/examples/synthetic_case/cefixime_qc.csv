@@ -1,0 +1,13 @@
+sample_id,group,response,batch
+blank-1,blank,1.155,B1
+ctrl-1,control,4.488,B1
+std-1,standard,9.893,B1
+blank-2,blank,1.259,B1
+ctrl-2,control,5.313,B1
+std-2,standard,10.232,B1
+blank-3,blank,0.621,B1
+ctrl-3,control,5.705,B1
+std-3,standard,10.22,B1
+blank-4,blank,1.153,B1
+ctrl-4,control,5.148,B1
+std-4,standard,9.314,B1

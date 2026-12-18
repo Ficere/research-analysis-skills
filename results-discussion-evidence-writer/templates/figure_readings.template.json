@@ -1,0 +1,44 @@
+{
+  "readings": [
+    {
+      "figure": "figure1.svg",
+      "panel": "A",
+      "description": "Bar chart of yield (%) for Control, Low dose and High dose groups",
+      "axes": {
+        "x": "Group",
+        "y": "Yield",
+        "unit": "%"
+      },
+      "n": 6,
+      "error_bar": "SD",
+      "value_readings": [
+        {
+          "label": "Control",
+          "value": 41.2,
+          "unit": "%",
+          "where": "panel A, bar 1"
+        },
+        {
+          "label": "Low dose",
+          "value": 47.5,
+          "unit": "%",
+          "where": "panel A, bar 2"
+        },
+        {
+          "label": "High dose",
+          "value": 55.8,
+          "unit": "%",
+          "where": "panel A, bar 3"
+        }
+      ],
+      "stats": "no significance marks drawn",
+      "source_tool": "read_image",
+      "figures_panels": [
+        "A"
+      ],
+      "confidence": "high",
+      "notes": ""
+    }
+  ],
+  "skipped_figures": []
+}
