@@ -1,0 +1,1 @@
+Synthetic evidence note: Gene Beta and Protein Gamma were measured in 3 replicates per condition.

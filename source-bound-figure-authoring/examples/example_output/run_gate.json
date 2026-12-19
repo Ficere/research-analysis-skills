@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "errors": [],
+  "status_notes": [],
+  "outputs": {
+    "figure_svg": "figure03.svg",
+    "figure_png": "figure03.png",
+    "figure_pdf": "figure03.pdf",
+    "figure_manifest": "figure_manifest.json",
+    "audit_report": "audit_report.md",
+    "change_log": "change_log.json",
+    "result": "result.json"
+  },
+  "files": [
+    "audit_report.md",
+    "change_log.json",
+    "figure03.pdf",
+    "figure03.png",
+    "figure03.svg",
+    "figure_manifest.json",
+    "provenance.json",
+    "result.json",
+    "validation.json"
+  ]
+}

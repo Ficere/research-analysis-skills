@@ -1,0 +1,283 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "code": "SVG_EXISTS",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_WELLFORMED",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_DIMENSIONS",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_EDITABLE_TEXT",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_LAYERS",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_NO_RASTER_IMAGE",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_UNIQUE_IDS",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_ENTITY_LABEL_E1",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_ENTITY_LABEL_E2",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_ENTITY_LABEL_E3",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_ENTITY_LABEL_E4",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_REQUIRED_tf alpha",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_REQUIRED_gene beta",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_REQUIRED_protein gamma",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_REQUIRED_pathway delta",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_DATA_MARK_C1_Gene Beta_1",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_DATA_MARK_C1_Gene Beta_2",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_DATA_MARK_C1_Protein Gamma_3",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_DATA_MARK_C1_Protein Gamma_4",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "SVG_DATA_MARKS_COUNT",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PNG_REAL",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PNG_SIZE",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PDF_REAL",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PROVENANCE_COVERAGE",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PROV_QUOTE_0",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PROV_QUOTE_1",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PROV_QUOTE_2",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PROV_QUOTE_3",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PROV_QUOTE_4",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PROV_QUOTE_5",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PROV_DATA_6",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PROV_DATA_7",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PROV_DATA_8",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "PROV_DATA_9",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "CREATE_CHANGE_LOG",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "MANIFEST_FILES",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_CASE_ID",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_figure_svg",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_FILE_figure_svg",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_figure_png",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_FILE_figure_png",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_figure_pdf",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_FILE_figure_pdf",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_figure_manifest",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_FILE_figure_manifest",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_audit_report",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_FILE_audit_report",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_change_log",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_FILE_change_log",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_result",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "code": "RESULT_FIELD_FILE_result",
+      "ok": true,
+      "message": ""
+    }
+  ],
+  "stats": {
+    "svg": "figure03.svg",
+    "png": "figure03.png",
+    "pdf": "figure03.pdf",
+    "entities": 4,
+    "edges": 2,
+    "data_marks_svg": 4,
+    "data_cells": 4,
+    "text_elements": 31,
+    "layers": [
+      "layer-background",
+      "layer-panels",
+      "layer-diagram-edges",
+      "layer-diagram-nodes",
+      "layer-chart-axes",
+      "layer-chart-data",
+      "layer-labels",
+      "layer-legend",
+      "layer-sources"
+    ]
+  }
+}

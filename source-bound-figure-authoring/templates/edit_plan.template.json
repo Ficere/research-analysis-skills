@@ -1,0 +1,7 @@
+{
+  "edits": [
+    {"op": "replace_text", "target": {"id": "replace-with-existing-id"}, "new": "", "reason": ""},
+    {"op": "set_attr", "target": {"id": "replace-with-existing-id"}, "attr": "fill", "value": "#FFF3D6", "reason": ""},
+    {"op": "add_text", "target": {"layer": "layer-labels"}, "x": 660, "y": 668, "text": "", "id": "ann-1", "size": 11, "reason": ""}
+  ]
+}

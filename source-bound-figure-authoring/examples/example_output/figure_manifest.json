@@ -1,0 +1,177 @@
+{
+  "case_id": "SELF-FIG-01",
+  "figure_id": "figure03",
+  "generated_at": "2026-12-19T01:22:43Z",
+  "workorder": "scientific_overview",
+  "mode": "create",
+  "files": {
+    "svg": {
+      "path": "figure03.svg",
+      "exists": true,
+      "bytes": 11089,
+      "sha256": "4e421b05d1aabf7cdc545801cdd379295497c4281b91fa27b8d23c18345ab663",
+      "editable": true,
+      "width": "1400",
+      "height": "820",
+      "text_elements": 31,
+      "layers": [
+        "layer-background",
+        "layer-panels",
+        "layer-diagram-edges",
+        "layer-diagram-nodes",
+        "layer-chart-axes",
+        "layer-chart-data",
+        "layer-labels",
+        "layer-legend",
+        "layer-sources"
+      ],
+      "tags": {
+        "svg": 1,
+        "title": 1,
+        "desc": 1,
+        "g": 9,
+        "rect": 14,
+        "line": 11,
+        "text": 31
+      }
+    },
+    "png": {
+      "path": "figure03.png",
+      "exists": true,
+      "bytes": 65955,
+      "sha256": "22fa2eb276415e72ffcd8ce9d9ed2bff65fd2b1a6ced810f85fbbb827c2c87ba",
+      "size": [
+        2100,
+        1230
+      ]
+    },
+    "pdf": {
+      "path": "figure03.pdf",
+      "exists": true,
+      "bytes": 118950,
+      "sha256": "e4ba64cf8e3e128b7da79b45a18663fb3b6244f344774df365a64e992a503560"
+    }
+  },
+  "sources": [
+    {
+      "source_id": "S01",
+      "path": "biology_notes.md",
+      "sha256": "a1566b26979c5dca394ae9ed6ad8d9ef7c148dde1d36fb2d0ba55177b9e584ea",
+      "kind": "md",
+      "blocks": 1
+    },
+    {
+      "source_id": "S02",
+      "path": "evidence.txt",
+      "sha256": "61e0ab32feb2aa5718d7b5caa18e8a92df091dd30081f0caf648b0c865e03b1f",
+      "kind": "txt",
+      "blocks": 1
+    }
+  ],
+  "data_tables": [
+    {
+      "table_id": "T01",
+      "path": "expression.csv",
+      "columns": [
+        "condition",
+        "marker",
+        "expression_tpm",
+        "n"
+      ],
+      "rows": 4
+    }
+  ],
+  "entities": [
+    {
+      "id": "E1",
+      "label": "TF Alpha",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "TF Alpha activates Gene Beta"
+      }
+    },
+    {
+      "id": "E2",
+      "label": "Gene Beta",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "TF Alpha activates Gene Beta by binding its promoter"
+      }
+    },
+    {
+      "id": "E3",
+      "label": "Protein Gamma",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "Protein Gamma inhibits Pathway Delta"
+      }
+    },
+    {
+      "id": "E4",
+      "label": "Pathway Delta",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "Protein Gamma inhibits Pathway Delta through a feedback loop"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "R1",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "TF Alpha activates Gene Beta"
+      },
+      "target": "E2",
+      "label": "activates",
+      "style": "activate"
+    },
+    {
+      "id": "R2",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "Protein Gamma inhibits Pathway Delta"
+      },
+      "target": "E4",
+      "label": "inhibits",
+      "style": "inhibit"
+    }
+  ],
+  "charts": [
+    {
+      "id": "C1",
+      "title": "Expression of Gene Beta and Protein Gamma (TPM)",
+      "type": "bar",
+      "unit": "TPM",
+      "n_points": 4
+    }
+  ],
+  "provenance": {
+    "file": "provenance.json",
+    "counts": {
+      "entities": 4,
+      "edges": 2,
+      "data_marks": 4,
+      "charts": 1
+    },
+    "coverage": "every entity/edge quotes a source block; every data mark maps to a cell"
+  },
+  "exports_checks": {
+    "svg_editable_text": true,
+    "svg_no_image": true,
+    "png_real": true,
+    "pdf_real": true,
+    "unique_ids": true
+  },
+  "edit": {
+    "change_log": "change_log.json",
+    "mode": "create",
+    "preservation_ok": true
+  }
+}

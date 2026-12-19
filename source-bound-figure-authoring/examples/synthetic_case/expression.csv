@@ -1,0 +1,5 @@
+condition,marker,expression_tpm,n
+Control,Gene Beta,12.5,3
+Treatment,Gene Beta,18.3,3
+Control,Protein Gamma,8.4,3
+Treatment,Protein Gamma,5.1,3

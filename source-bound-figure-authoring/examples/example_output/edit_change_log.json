@@ -1,0 +1,53 @@
+{
+  "input_svg": "figure03.svg",
+  "output_svg": "edited.svg",
+  "edits": [
+    {
+      "index": 0,
+      "op": "replace_text",
+      "target": {
+        "id": "chart-title-C1"
+      },
+      "reason": "clarify marker names in chart title",
+      "before": "Expression of Gene Beta and Protein Gamma (TPM)",
+      "after": "Expression of Gene Beta and Protein Gamma (TPM)",
+      "status": "applied",
+      "error": ""
+    },
+    {
+      "index": 1,
+      "op": "set_attr",
+      "target": {
+        "id": "node-E1"
+      },
+      "reason": "highlight the upstream transcription factor",
+      "before": "#EAF2FB",
+      "after": "#FFF3D6",
+      "status": "applied",
+      "error": "",
+      "attr": "fill"
+    },
+    {
+      "index": 2,
+      "op": "add_text",
+      "target": {
+        "layer": "layer-labels"
+      },
+      "reason": "add a sample-size note",
+      "before": null,
+      "after": "Values are group means over 3 replicates.",
+      "status": "applied",
+      "error": "",
+      "id": "ann-1"
+    }
+  ],
+  "preserved": {
+    "original_elements": 73,
+    "after_elements": 74,
+    "unchanged_elements": 73,
+    "changed_or_removed": [],
+    "allowed_changed": 2,
+    "ok": true
+  },
+  "ok": true
+}

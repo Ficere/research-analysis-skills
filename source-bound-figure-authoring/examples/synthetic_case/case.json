@@ -1,0 +1,19 @@
+{
+  "case_id": "SELF-FIG-01",
+  "workorder": "scientific_overview",
+  "required_entities": [
+    "TF Alpha",
+    "Gene Beta",
+    "Protein Gamma",
+    "Pathway Delta"
+  ],
+  "output_contract": {
+    "figure_svg": "figure03.svg",
+    "figure_png": "figure03.png",
+    "figure_pdf": "figure03.pdf",
+    "figure_manifest": "figure_manifest.json",
+    "audit_report": "audit_report.md",
+    "change_log": "change_log.json",
+    "result": "result.json"
+  }
+}

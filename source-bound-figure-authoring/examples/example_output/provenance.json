@@ -1,0 +1,144 @@
+{
+  "case_id": "SELF-FIG-01",
+  "figure_id": "figure03",
+  "entries": [
+    {
+      "kind": "entity",
+      "id": "E1",
+      "label": "TF Alpha",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "TF Alpha activates Gene Beta"
+      },
+      "source_key": "S01:S01.B001"
+    },
+    {
+      "kind": "entity",
+      "id": "E2",
+      "label": "Gene Beta",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "TF Alpha activates Gene Beta by binding its promoter"
+      },
+      "source_key": "S01:S01.B001"
+    },
+    {
+      "kind": "entity",
+      "id": "E3",
+      "label": "Protein Gamma",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "Protein Gamma inhibits Pathway Delta"
+      },
+      "source_key": "S01:S01.B001"
+    },
+    {
+      "kind": "entity",
+      "id": "E4",
+      "label": "Pathway Delta",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "Protein Gamma inhibits Pathway Delta through a feedback loop"
+      },
+      "source_key": "S01:S01.B001"
+    },
+    {
+      "kind": "edge",
+      "id": "R1",
+      "label": "activates",
+      "from": "E1",
+      "to": "E2",
+      "style": "activate",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "TF Alpha activates Gene Beta"
+      },
+      "source_key": "S01:S01.B001"
+    },
+    {
+      "kind": "edge",
+      "id": "R2",
+      "label": "inhibits",
+      "from": "E3",
+      "to": "E4",
+      "style": "inhibit",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "Protein Gamma inhibits Pathway Delta"
+      },
+      "source_key": "S01:S01.B001"
+    },
+    {
+      "kind": "data_mark",
+      "chart": "C1",
+      "series": "Gene Beta",
+      "category": "Control",
+      "value": 12.5,
+      "label": "12.5",
+      "cell": {
+        "file": "expression.csv",
+        "row": 1,
+        "category_column": "condition",
+        "value_column": "expression_tpm"
+      },
+      "source_key": "expression.csv#row=1,column=expression_tpm"
+    },
+    {
+      "kind": "data_mark",
+      "chart": "C1",
+      "series": "Gene Beta",
+      "category": "Treatment",
+      "value": 18.3,
+      "label": "18.3",
+      "cell": {
+        "file": "expression.csv",
+        "row": 2,
+        "category_column": "condition",
+        "value_column": "expression_tpm"
+      },
+      "source_key": "expression.csv#row=2,column=expression_tpm"
+    },
+    {
+      "kind": "data_mark",
+      "chart": "C1",
+      "series": "Protein Gamma",
+      "category": "Control",
+      "value": 8.4,
+      "label": "8.4",
+      "cell": {
+        "file": "expression.csv",
+        "row": 3,
+        "category_column": "condition",
+        "value_column": "expression_tpm"
+      },
+      "source_key": "expression.csv#row=3,column=expression_tpm"
+    },
+    {
+      "kind": "data_mark",
+      "chart": "C1",
+      "series": "Protein Gamma",
+      "category": "Treatment",
+      "value": 5.1,
+      "label": "5.1",
+      "cell": {
+        "file": "expression.csv",
+        "row": 4,
+        "category_column": "condition",
+        "value_column": "expression_tpm"
+      },
+      "source_key": "expression.csv#row=4,column=expression_tpm"
+    }
+  ],
+  "counts": {
+    "entities": 4,
+    "edges": 2,
+    "data_marks": 4,
+    "charts": 1
+  }
+}

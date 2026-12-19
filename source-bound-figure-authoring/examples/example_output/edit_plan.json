@@ -1,0 +1,37 @@
+{
+  "edits": [
+    {
+      "op": "replace_text",
+      "target": {
+        "id": "chart-title-C1"
+      },
+      "new": "Expression of Gene Beta and Protein Gamma (TPM)",
+      "reason": "clarify marker names in chart title"
+    },
+    {
+      "op": "set_attr",
+      "target": {
+        "id": "node-E1"
+      },
+      "attr": "fill",
+      "value": "#FFF3D6",
+      "reason": "highlight the upstream transcription factor"
+    },
+    {
+      "op": "add_text",
+      "target": {
+        "layer": "layer-labels"
+      },
+      "x": 660,
+      "y": 668,
+      "text": "Values are group means over 3 replicates.",
+      "id": "ann-1",
+      "size": 11,
+      "source_ref": {
+        "source_id": "S02",
+        "block_id": "S02.B001"
+      },
+      "reason": "add a sample-size note"
+    }
+  ]
+}

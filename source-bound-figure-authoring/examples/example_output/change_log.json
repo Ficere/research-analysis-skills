@@ -1,0 +1,16 @@
+{
+  "mode": "create",
+  "input_svg": null,
+  "output_svg": "",
+  "edits": [],
+  "preserved": {
+    "original_elements": 0,
+    "after_elements": 0,
+    "unchanged_elements": 0,
+    "changed_or_removed": [],
+    "ok": true,
+    "note": "create mode: figure built from spec.json; no source SVG to preserve"
+  },
+  "ok": true,
+  "note": "creation record; for edits use edit_svg.py which writes its own change_log.json"
+}

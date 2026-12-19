@@ -1,0 +1,24 @@
+{
+  "figure_id": "figure03",
+  "title": "",
+  "subtitle": "",
+  "canvas": {"width": 1400, "height": 820},
+  "diagram_rows": [["E1"], ["E2"]],
+  "diagram_box": [40, 96, 560, 520],
+  "panels": [{"id": "a", "label": "a", "rect": [30, 80, 580, 550], "title": "Mechanism"}],
+  "entities": [
+    {"id": "E1", "label": "", "source_ref": {"source_id": "S01", "block_id": "S01.B001", "quote": ""}}
+  ],
+  "edges": [
+    {"id": "R1", "source": "E1", "target": "E2", "label": "", "style": "arrow",
+     "source_ref": {"source_id": "S01", "block_id": "S01.B001", "quote": ""}}
+  ],
+  "charts": [
+    {"id": "C1", "title": "", "type": "bar", "unit": "", "y_label": "", "x_label": "",
+     "panel": [640, 96, 700, 520], "show_values": true,
+     "series": [{"name": "", "color": "#4C78A8",
+                 "cells": [{"category": "", "value": 0.0, "label": "",
+                            "cell": {"file": "data.csv", "row": 1, "category_column": "condition", "value_column": "value"}}]}]}
+  ],
+  "sources_note": []
+}

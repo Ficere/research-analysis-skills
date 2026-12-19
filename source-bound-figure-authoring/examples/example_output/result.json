@@ -1,0 +1,246 @@
+{
+  "case_id": "SELF-FIG-01",
+  "status": "ok",
+  "skill": "scientific-figure-source-bound",
+  "generated_at": "2026-12-19T01:22:43Z",
+  "figure_id": "figure03",
+  "mode": "create",
+  "summary": {
+    "figure_id": "figure03",
+    "mode": "create",
+    "entities": 4,
+    "edges": 2,
+    "charts": 1,
+    "data_marks": 4,
+    "required_entities": 4,
+    "svg_text_elements": 31,
+    "svg_layers": 9,
+    "spec_ok": true,
+    "figure_ok": true,
+    "png_backend": "builtin-pillow",
+    "png_size": [
+      2100,
+      1230
+    ]
+  },
+  "outputs": {
+    "figure_svg": "figure03.svg",
+    "figure_png": "figure03.png",
+    "figure_pdf": "figure03.pdf",
+    "figure_manifest": "figure_manifest.json",
+    "audit_report": "audit_report.md",
+    "change_log": "change_log.json",
+    "result": "result.json"
+  },
+  "files": [
+    "audit_report.md",
+    "change_log.json",
+    "figure03.pdf",
+    "figure03.png",
+    "figure03.svg",
+    "figure_manifest.json",
+    "provenance.json",
+    "result.json",
+    "validation.json"
+  ],
+  "figure": {
+    "svg": "figure03.svg",
+    "png": "figure03.png",
+    "pdf": "figure03.pdf",
+    "manifest": "figure_manifest.json"
+  },
+  "entities": [
+    {
+      "id": "E1",
+      "label": "TF Alpha",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "TF Alpha activates Gene Beta"
+      }
+    },
+    {
+      "id": "E2",
+      "label": "Gene Beta",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "TF Alpha activates Gene Beta by binding its promoter"
+      }
+    },
+    {
+      "id": "E3",
+      "label": "Protein Gamma",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "Protein Gamma inhibits Pathway Delta"
+      }
+    },
+    {
+      "id": "E4",
+      "label": "Pathway Delta",
+      "source": {
+        "source_id": "S01",
+        "block_id": "S01.B001",
+        "quote": "Protein Gamma inhibits Pathway Delta through a feedback loop"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "R1",
+      "source": "E1",
+      "target": "E2",
+      "label": "activates",
+      "style": "activate"
+    },
+    {
+      "id": "R2",
+      "source": "E3",
+      "target": "E4",
+      "label": "inhibits",
+      "style": "inhibit"
+    }
+  ],
+  "charts": [
+    {
+      "id": "C1",
+      "title": "Expression of Gene Beta and Protein Gamma (TPM)",
+      "type": "bar",
+      "unit": "TPM",
+      "series": [
+        {
+          "name": "Gene Beta",
+          "cells": [
+            {
+              "category": "Control",
+              "value": 12.5,
+              "cell": {
+                "file": "expression.csv",
+                "row": 1,
+                "category_column": "condition",
+                "value_column": "expression_tpm"
+              }
+            },
+            {
+              "category": "Treatment",
+              "value": 18.3,
+              "cell": {
+                "file": "expression.csv",
+                "row": 2,
+                "category_column": "condition",
+                "value_column": "expression_tpm"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Protein Gamma",
+          "cells": [
+            {
+              "category": "Control",
+              "value": 8.4,
+              "cell": {
+                "file": "expression.csv",
+                "row": 3,
+                "category_column": "condition",
+                "value_column": "expression_tpm"
+              }
+            },
+            {
+              "category": "Treatment",
+              "value": 5.1,
+              "cell": {
+                "file": "expression.csv",
+                "row": 4,
+                "category_column": "condition",
+                "value_column": "expression_tpm"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "file": "provenance.json",
+    "counts": {
+      "entities": 4,
+      "edges": 2,
+      "data_marks": 4,
+      "charts": 1
+    }
+  },
+  "edit": {
+    "change_log": "change_log.json",
+    "mode": "create",
+    "preservation_ok": true
+  },
+  "spec_validation": {
+    "ok": true,
+    "errors": []
+  },
+  "validation": {
+    "ok": true,
+    "file": "validation.json",
+    "errors": [],
+    "warnings": [
+      {
+        "code": "MANIFEST_NOT_YET",
+        "message": "figure_manifest.json 尚未生成（finalize 产出）"
+      },
+      {
+        "code": "RESULT_NOT_YET",
+        "message": "result.json 尚未生成（finalize 产出）"
+      }
+    ]
+  },
+  "limitations": [
+    "PNG 由 svg_raster 级联光栅化（无 cairosvg/rsvg 时内置 Pillow 近似渲染）；PDF 嵌入 PNG",
+    "科学判断由来源引文支撑并留给人工/LLM 评审",
+    "仅使用 /input 给定来源与数据表；未提供的数值/实体不补造",
+    "若 spec/validation 未通过则 status=partial，错误见对应 JSON"
+  ],
+  "changes": [
+    {
+      "step": "read_case",
+      "what": "解析契约/工作单/要求实体/编辑请求"
+    },
+    {
+      "step": "read_sources",
+      "what": "来源→可定位块；数据→单元格表"
+    },
+    {
+      "step": "spec",
+      "what": "Agent 写 spec.json（实体/关系引文+图表单元格）"
+    },
+    {
+      "step": "validate_spec",
+      "what": "引文逐字/单元格数值/必需实体门禁"
+    },
+    {
+      "step": "render",
+      "what": "SVG（分层+可编辑文本+data-source）+ PNG + PDF + provenance"
+    },
+    {
+      "step": "validate_figure",
+      "what": "图稿/导出/来源/保留性门禁"
+    },
+    {
+      "step": "finalize",
+      "what": "manifest/audit/result 与契约字段"
+    }
+  ],
+  "run": {
+    "work_dir": "work/work",
+    "input": "work/input"
+  },
+  "figure_svg": "figure03.svg",
+  "figure_png": "figure03.png",
+  "figure_pdf": "figure03.pdf",
+  "figure_manifest": "figure_manifest.json",
+  "audit_report": "audit_report.md",
+  "change_log": "change_log.json",
+  "result": "result.json"
+}
