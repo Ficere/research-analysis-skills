@@ -1,0 +1,117 @@
+{
+  "schema": "statistical-effect-sizes/1.0",
+  "case_id": "SYN-STAT-01",
+  "effect_sizes": [
+    {
+      "analysis_id": "A1",
+      "kind": "two_group",
+      "label": "y by group",
+      "outcome": "y",
+      "group": "group",
+      "x": null,
+      "y": null,
+      "contrast": "y by group",
+      "effect_size": "hedges_g",
+      "value": -3.2189970697436103,
+      "ci_low": -4.400513073165056,
+      "ci_high": -2.584960748315803,
+      "magnitude": "very large",
+      "benchmark": "Cohen: 0.2 small, 0.5 medium, 0.8 large",
+      "ci_method": "percentile bootstrap (fixed seed 20323731)",
+      "r_squared": null
+    },
+    {
+      "analysis_id": "A2",
+      "kind": "multi_group",
+      "label": "y by group",
+      "outcome": "y",
+      "group": "group",
+      "x": null,
+      "y": null,
+      "contrast": "y by group",
+      "effect_size": "epsilon_squared",
+      "value": 0.8889538281706604,
+      "ci_low": 0.8898023277295399,
+      "ci_high": 0.8898023277295399,
+      "magnitude": "large",
+      "benchmark": "Cohen: 0.01 small, 0.06 medium, 0.14 large",
+      "ci_method": "percentile bootstrap (fixed seed 20261156)",
+      "r_squared": null
+    },
+    {
+      "analysis_id": "A3",
+      "kind": "correlation",
+      "label": "x1 vs y",
+      "outcome": "y",
+      "group": null,
+      "x": "x1",
+      "y": "y",
+      "contrast": "x1 vs y",
+      "effect_size": "rho",
+      "value": 0.9526834327197303,
+      "ci_low": 0.917378220849318,
+      "ci_high": 0.9640609501179326,
+      "magnitude": "large",
+      "benchmark": "Cohen: 0.1 small, 0.3 medium, 0.5 large (Cramér's V thresholds depend on df)",
+      "ci_method": "percentile bootstrap (fixed seed 20324376)",
+      "r_squared": 0.9076057229786489
+    },
+    {
+      "analysis_id": "A4",
+      "kind": "association",
+      "label": "cat x resp",
+      "outcome": "resp",
+      "group": null,
+      "x": "cat",
+      "y": "resp",
+      "contrast": "cat x resp",
+      "effect_size": "cramers_v",
+      "value": 0.6000000000000001,
+      "ci_low": 0.38902337784255137,
+      "ci_high": 0.8003485024151047,
+      "magnitude": "large",
+      "benchmark": "Cohen: 0.1 small, 0.3 medium, 0.5 large (Cramér's V thresholds depend on df)",
+      "ci_method": "percentile bootstrap (fixed seed 20284805)",
+      "r_squared": null
+    }
+  ],
+  "posthoc": [
+    {
+      "analysis_id": "A2",
+      "pair": "A vs B",
+      "method": "Mann-Whitney U test (normal approximation, tie-corrected, continuity corrected)",
+      "p_value": 1.4798065128829307e-07,
+      "p_adj_holm": 3.0370944692492685e-07,
+      "effect_size": {
+        "name": "rank_biserial",
+        "value": -1.0,
+        "magnitude": "large"
+      }
+    },
+    {
+      "analysis_id": "A2",
+      "pair": "A vs C",
+      "method": "Mann-Whitney U test (normal approximation, tie-corrected, continuity corrected)",
+      "p_value": 1.0123648230830895e-07,
+      "p_adj_holm": 3.0370944692492685e-07,
+      "effect_size": {
+        "name": "rank_biserial",
+        "value": -1.0,
+        "magnitude": "large"
+      }
+    },
+    {
+      "analysis_id": "A2",
+      "pair": "B vs C",
+      "method": "Mann-Whitney U test (normal approximation, tie-corrected, continuity corrected)",
+      "p_value": 1.0123648230830895e-07,
+      "p_adj_holm": 3.0370944692492685e-07,
+      "effect_size": {
+        "name": "rank_biserial",
+        "value": -1.0,
+        "magnitude": "large"
+      }
+    }
+  ],
+  "n_effect_sizes": 4
+}

@@ -1,0 +1,7 @@
+variable,type,role,unit,n,n_total,n_missing,n_unique,mean,sd,median,q1,q3,min,max,skewness,kurtosis_excess,mean_ci_low,mean_ci_high,outliers_iqr,top_values
+y,numeric,analysis,score,58,60,2,,14.379,5.388,13.840,11.473,16.207,9.630,50.000,5.035,31.209,12.963,15.796,1,
+x1,numeric,analysis,units,59,60,1,,11.367,4.360,11.028,9.232,12.734,6.100,40.200,4.956,30.693,10.231,12.503,1,
+x2,numeric,analysis,units,60,60,0,,8.800,4.957,9.000,4.750,13.000,1.000,17.000,0.016,-1.224,7.520,10.080,0,
+group,categorical,analysis,,60,60,0,3,,,,,,,,,,,,,A:20; B:20; C:20
+cat,categorical,analysis,,60,60,0,2,,,,,,,,,,,,,high:30; low:30
+resp,categorical,analysis,,60,60,0,2,,,,,,,,,,,,,no:30; yes:30

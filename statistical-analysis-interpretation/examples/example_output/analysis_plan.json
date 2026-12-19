@@ -1,0 +1,95 @@
+{
+  "schema": "statistical-analysis-plan/1.0",
+  "case_id": "SYN-STAT-01",
+  "question": "Does outcome y differ between groups A and B, and across A/B/C? Is x1 correlated with y, and is cat associated with resp?",
+  "dataset_source": {
+    "file": "data.csv",
+    "kind": "file",
+    "table": null,
+    "sha256": "8e5ebb460f05fdb7843dab0d83a2bee7d5dad7187cc8dbe9ea1a902aa216cec9",
+    "sql": ""
+  },
+  "alpha": 0.05,
+  "correction": "holm",
+  "seed": 20240101,
+  "flags": {
+    "dedup": true,
+    "exclude_outliers": false,
+    "missing_policy": "available-case per analysis (no imputation); dropped rows are counted and reported"
+  },
+  "descriptives": {
+    "numeric": [
+      "y",
+      "x1",
+      "x2"
+    ],
+    "categorical": [
+      "group",
+      "cat",
+      "resp"
+    ]
+  },
+  "analyses": [
+    {
+      "analysis_id": "A1",
+      "kind": "two_group",
+      "outcome": "y",
+      "group": "group",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "test": null,
+      "paired": false,
+      "focus": true,
+      "label": "y by group",
+      "reason": "explicit case plan",
+      "question_match": []
+    },
+    {
+      "analysis_id": "A2",
+      "kind": "multi_group",
+      "outcome": "y",
+      "group": "group",
+      "groups": null,
+      "test": null,
+      "paired": false,
+      "focus": true,
+      "label": "y by group",
+      "reason": "explicit case plan",
+      "question_match": []
+    },
+    {
+      "analysis_id": "A3",
+      "kind": "correlation",
+      "x": "x1",
+      "y": "y",
+      "outcome": "y",
+      "test": null,
+      "paired": false,
+      "focus": true,
+      "label": "x1 vs y",
+      "reason": "explicit case plan",
+      "question_match": []
+    },
+    {
+      "analysis_id": "A4",
+      "kind": "association",
+      "x": "cat",
+      "y": "resp",
+      "outcome": "resp",
+      "test": null,
+      "paired": false,
+      "focus": true,
+      "label": "cat x resp",
+      "reason": "explicit case plan",
+      "question_match": []
+    }
+  ],
+  "warnings": [],
+  "notes": [
+    "explicit analyses come from case.json analysis_plan/comparisons/tests/outcome+group hints; auto analyses are keyword+coverage drafts and must be reviewed",
+    "edit this file (add/remove analyses, set test, groups, paired, flags) and rerun analyze.py",
+    "if no hypothesis/group is specified, descriptive statistics are still produced"
+  ]
+}

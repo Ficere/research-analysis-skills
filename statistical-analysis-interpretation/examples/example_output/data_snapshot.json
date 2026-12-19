@@ -1,0 +1,247 @@
+{
+  "schema": "statistical-data-snapshot/1.0",
+  "case_id": "SYN-STAT-01",
+  "question": "Does outcome y differ between groups A and B, and across A/B/C? Is x1 correlated with y, and is cat associated with resp?",
+  "source": {
+    "file": "data.csv",
+    "kind": "file",
+    "table": null,
+    "sha256": "8e5ebb460f05fdb7843dab0d83a2bee7d5dad7187cc8dbe9ea1a902aa216cec9",
+    "sql": ""
+  },
+  "n_rows_raw": 61,
+  "columns": [
+    {
+      "name": "id",
+      "dtype": "numeric",
+      "role": "id",
+      "unit": "",
+      "description": "row identifier",
+      "missing_codes": [],
+      "allowed_values": null,
+      "range": null,
+      "n_missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 60,
+      "excluded_from_analysis": true,
+      "min": 1.0,
+      "max": 60.0
+    },
+    {
+      "name": "group",
+      "dtype": "categorical",
+      "role": "analysis",
+      "unit": "",
+      "description": "experimental group",
+      "missing_codes": [],
+      "allowed_values": [
+        "A",
+        "B",
+        "C"
+      ],
+      "range": null,
+      "n_missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 3,
+      "excluded_from_analysis": false,
+      "levels": [
+        {
+          "value": "A",
+          "n": 21
+        },
+        {
+          "value": "B",
+          "n": 20
+        },
+        {
+          "value": "C",
+          "n": 20
+        }
+      ]
+    },
+    {
+      "name": "y",
+      "dtype": "numeric",
+      "role": "analysis",
+      "unit": "score",
+      "description": "primary outcome score",
+      "missing_codes": [],
+      "allowed_values": null,
+      "range": [
+        0,
+        100
+      ],
+      "n_missing": 3,
+      "missing_pct": 4.92,
+      "n_unique": 58,
+      "excluded_from_analysis": false,
+      "min": 9.63,
+      "max": 50.0
+    },
+    {
+      "name": "x1",
+      "dtype": "numeric",
+      "role": "analysis",
+      "unit": "units",
+      "description": "correlated covariate",
+      "missing_codes": [],
+      "allowed_values": null,
+      "range": null,
+      "n_missing": 1,
+      "missing_pct": 1.64,
+      "n_unique": 59,
+      "excluded_from_analysis": false,
+      "min": 6.1,
+      "max": 40.2
+    },
+    {
+      "name": "x2",
+      "dtype": "numeric",
+      "role": "analysis",
+      "unit": "units",
+      "description": "unrelated covariate",
+      "missing_codes": [],
+      "allowed_values": null,
+      "range": null,
+      "n_missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 17,
+      "excluded_from_analysis": false,
+      "min": 1.0,
+      "max": 17.0
+    },
+    {
+      "name": "cat",
+      "dtype": "categorical",
+      "role": "analysis",
+      "unit": "",
+      "description": "categorical factor",
+      "missing_codes": [],
+      "allowed_values": [
+        "low",
+        "high"
+      ],
+      "range": null,
+      "n_missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 2,
+      "excluded_from_analysis": false,
+      "levels": [
+        {
+          "value": "high",
+          "n": 31
+        },
+        {
+          "value": "low",
+          "n": 30
+        }
+      ]
+    },
+    {
+      "name": "resp",
+      "dtype": "categorical",
+      "role": "analysis",
+      "unit": "",
+      "description": "binary response",
+      "missing_codes": [],
+      "allowed_values": [
+        "no",
+        "yes"
+      ],
+      "range": null,
+      "n_missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 2,
+      "excluded_from_analysis": false,
+      "levels": [
+        {
+          "value": "no",
+          "n": 31
+        },
+        {
+          "value": "yes",
+          "n": 30
+        }
+      ]
+    }
+  ],
+  "data_dictionary": {
+    "id": {
+      "description": "row identifier",
+      "type": "id"
+    },
+    "group": {
+      "description": "experimental group",
+      "type": "categorical",
+      "allowed_values": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "y": {
+      "description": "primary outcome score",
+      "unit": "score",
+      "type": "numeric",
+      "range": [
+        0,
+        100
+      ]
+    },
+    "x1": {
+      "description": "correlated covariate",
+      "unit": "units",
+      "type": "numeric"
+    },
+    "x2": {
+      "description": "unrelated covariate",
+      "unit": "units",
+      "type": "numeric"
+    },
+    "cat": {
+      "description": "categorical factor",
+      "type": "categorical",
+      "allowed_values": [
+        "low",
+        "high"
+      ]
+    },
+    "resp": {
+      "description": "binary response",
+      "type": "categorical",
+      "allowed_values": [
+        "no",
+        "yes"
+      ]
+    }
+  },
+  "dictionary_unmatched": [],
+  "available_tables": [
+    {
+      "file": "case.json",
+      "kind": "json",
+      "table": null,
+      "n_rows": 4,
+      "columns": [
+        "analysis_plan"
+      ]
+    },
+    {
+      "file": "data.csv",
+      "kind": "file",
+      "table": null,
+      "n_rows": 61,
+      "columns": [
+        "id",
+        "group",
+        "y",
+        "x1",
+        "x2",
+        "cat",
+        "resp"
+      ]
+    }
+  ],
+  "coercion_errors": 0,
+  "unit_notes": 0
+}

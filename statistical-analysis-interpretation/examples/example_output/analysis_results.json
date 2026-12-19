@@ -1,0 +1,1364 @@
+{
+  "schema": "statistical-analysis-results/1.0",
+  "case_id": "SYN-STAT-01",
+  "question": "Does outcome y differ between groups A and B, and across A/B/C? Is x1 correlated with y, and is cat associated with resp?",
+  "alpha": 0.05,
+  "correction": "holm",
+  "seed": 20240101,
+  "dataset_source": {
+    "file": "data.csv",
+    "kind": "file",
+    "table": null,
+    "sha256": "8e5ebb460f05fdb7843dab0d83a2bee7d5dad7187cc8dbe9ea1a902aa216cec9",
+    "sql": ""
+  },
+  "n_rows_raw": 61,
+  "n_rows_analysis": 60,
+  "plan": {
+    "schema": "statistical-analysis-plan/1.0",
+    "case_id": "SYN-STAT-01",
+    "question": "Does outcome y differ between groups A and B, and across A/B/C? Is x1 correlated with y, and is cat associated with resp?",
+    "dataset_source": {
+      "file": "data.csv",
+      "kind": "file",
+      "table": null,
+      "sha256": "8e5ebb460f05fdb7843dab0d83a2bee7d5dad7187cc8dbe9ea1a902aa216cec9",
+      "sql": ""
+    },
+    "alpha": 0.05,
+    "correction": "holm",
+    "seed": 20240101,
+    "flags": {
+      "dedup": true,
+      "exclude_outliers": false,
+      "missing_policy": "available-case per analysis (no imputation); dropped rows are counted and reported"
+    },
+    "descriptives": {
+      "numeric": [
+        "y",
+        "x1",
+        "x2"
+      ],
+      "categorical": [
+        "group",
+        "cat",
+        "resp"
+      ]
+    },
+    "analyses": [
+      {
+        "analysis_id": "A1",
+        "kind": "two_group",
+        "outcome": "y",
+        "group": "group",
+        "groups": [
+          "A",
+          "B"
+        ],
+        "test": null,
+        "paired": false,
+        "focus": true,
+        "label": "y by group",
+        "reason": "explicit case plan",
+        "question_match": []
+      },
+      {
+        "analysis_id": "A2",
+        "kind": "multi_group",
+        "outcome": "y",
+        "group": "group",
+        "groups": null,
+        "test": null,
+        "paired": false,
+        "focus": true,
+        "label": "y by group",
+        "reason": "explicit case plan",
+        "question_match": []
+      },
+      {
+        "analysis_id": "A3",
+        "kind": "correlation",
+        "x": "x1",
+        "y": "y",
+        "outcome": "y",
+        "test": null,
+        "paired": false,
+        "focus": true,
+        "label": "x1 vs y",
+        "reason": "explicit case plan",
+        "question_match": []
+      },
+      {
+        "analysis_id": "A4",
+        "kind": "association",
+        "x": "cat",
+        "y": "resp",
+        "outcome": "resp",
+        "test": null,
+        "paired": false,
+        "focus": true,
+        "label": "cat x resp",
+        "reason": "explicit case plan",
+        "question_match": []
+      }
+    ],
+    "warnings": [],
+    "notes": [
+      "explicit analyses come from case.json analysis_plan/comparisons/tests/outcome+group hints; auto analyses are keyword+coverage drafts and must be reviewed",
+      "edit this file (add/remove analyses, set test, groups, paired, flags) and rerun analyze.py",
+      "if no hypothesis/group is specified, descriptive statistics are still produced"
+    ]
+  },
+  "cleaning_summary": {
+    "n_rows_raw": 61,
+    "n_rows_after_exact_dedup": 60,
+    "n_rows_analysis": 60,
+    "exact_duplicates": {
+      "count_rows": 1,
+      "rows": [
+        60
+      ],
+      "action": "removed (kept first occurrence)",
+      "columns_compared": [
+        "id",
+        "group",
+        "y",
+        "x1",
+        "x2",
+        "cat",
+        "resp"
+      ]
+    },
+    "key_duplicates": {
+      "key_column": "id",
+      "n_duplicate_rows": 2,
+      "duplicate_values": [
+        {
+          "value": "1.0",
+          "n": 2
+        }
+      ]
+    },
+    "coercion_errors": {
+      "total": 0,
+      "per_column": {},
+      "action": "treated as missing; no row silently edited"
+    },
+    "out_of_range": [],
+    "outlier_action": "flagged only (not removed); analyses use all kept rows",
+    "high_missing_columns": [],
+    "flags": [
+      "exact_duplicates_removed",
+      "key_duplicates_kept",
+      "outliers_flagged_not_removed"
+    ],
+    "warnings": [
+      "key column id has duplicate values (kept; manual review needed)",
+      "units from data dictionary: y=score, x1=units, x2=units"
+    ]
+  },
+  "descriptives": {
+    "numeric": {
+      "y": {
+        "n": 58,
+        "mean": 14.379310344827585,
+        "sd": 5.387945239327917,
+        "se": 0.7074718698196728,
+        "median": 13.84,
+        "q1": 11.4725,
+        "q3": 16.2075,
+        "iqr": 4.734999999999999,
+        "min": 9.63,
+        "max": 50.0,
+        "skewness": 5.035115673923528,
+        "kurtosis_raw": 34.20924605803584,
+        "kurtosis_excess": 31.209246058035838,
+        "n_total": 60,
+        "n_missing": 2,
+        "missing_pct": 3.33,
+        "unit": "score",
+        "role": "analysis",
+        "description": "primary outcome score",
+        "mean_ci95": [
+          12.962622362093674,
+          15.795998327561497
+        ],
+        "outliers_iqr": 1,
+        "outliers_modified_z": 1
+      },
+      "x1": {
+        "n": 59,
+        "mean": 11.36671186440678,
+        "sd": 4.3595304676427125,
+        "se": 0.5675625239701265,
+        "median": 11.028,
+        "q1": 9.232,
+        "q3": 12.734,
+        "iqr": 3.5020000000000007,
+        "min": 6.1,
+        "max": 40.2,
+        "skewness": 4.9563070186901825,
+        "kurtosis_raw": 33.69344913786241,
+        "kurtosis_excess": 30.69344913786241,
+        "n_total": 60,
+        "n_missing": 1,
+        "missing_pct": 1.67,
+        "unit": "units",
+        "role": "analysis",
+        "description": "correlated covariate",
+        "mean_ci95": [
+          10.230612036830182,
+          12.502811691983377
+        ],
+        "outliers_iqr": 1,
+        "outliers_modified_z": 1
+      },
+      "x2": {
+        "n": 60,
+        "mean": 8.8,
+        "sd": 4.956762201823255,
+        "se": 0.6399152486257291,
+        "median": 9.0,
+        "q1": 4.75,
+        "q3": 13.0,
+        "iqr": 8.25,
+        "min": 1.0,
+        "max": 17.0,
+        "skewness": 0.016033249436053856,
+        "kurtosis_raw": 1.7761063111267048,
+        "kurtosis_excess": -1.2238936888732952,
+        "n_total": 60,
+        "n_missing": 0,
+        "missing_pct": 0.0,
+        "unit": "units",
+        "role": "analysis",
+        "description": "unrelated covariate",
+        "mean_ci95": [
+          7.519532545131719,
+          10.080467454868282
+        ],
+        "outliers_iqr": 0,
+        "outliers_modified_z": 0
+      }
+    },
+    "categorical": {
+      "group": {
+        "n": 60,
+        "n_total": 60,
+        "n_missing": 0,
+        "missing_pct": 0.0,
+        "n_unique": 3,
+        "unit": "",
+        "description": "experimental group",
+        "counts": [
+          {
+            "value": "A",
+            "n": 20,
+            "pct": 33.33
+          },
+          {
+            "value": "B",
+            "n": 20,
+            "pct": 33.33
+          },
+          {
+            "value": "C",
+            "n": 20,
+            "pct": 33.33
+          }
+        ]
+      },
+      "cat": {
+        "n": 60,
+        "n_total": 60,
+        "n_missing": 0,
+        "missing_pct": 0.0,
+        "n_unique": 2,
+        "unit": "",
+        "description": "categorical factor",
+        "counts": [
+          {
+            "value": "high",
+            "n": 30,
+            "pct": 50.0
+          },
+          {
+            "value": "low",
+            "n": 30,
+            "pct": 50.0
+          }
+        ]
+      },
+      "resp": {
+        "n": 60,
+        "n_total": 60,
+        "n_missing": 0,
+        "missing_pct": 0.0,
+        "n_unique": 2,
+        "unit": "",
+        "description": "binary response",
+        "counts": [
+          {
+            "value": "no",
+            "n": 30,
+            "pct": 50.0
+          },
+          {
+            "value": "yes",
+            "n": 30,
+            "pct": 50.0
+          }
+        ]
+      }
+    },
+    "by_group": {
+      "group": {
+        "A": {
+          "n": 20,
+          "y": {
+            "n": 19,
+            "mean": 10.839473684210526,
+            "sd": 0.8596153770676904,
+            "median": 10.57,
+            "q1": 10.524999999999999,
+            "q3": 11.465
+          },
+          "x1": {
+            "n": 20,
+            "mean": 8.603,
+            "sd": 0.9007055713804537,
+            "median": 8.66,
+            "q1": 8.104,
+            "q3": 9.204
+          },
+          "x2": {
+            "n": 20,
+            "mean": 8.9,
+            "sd": 5.118593556827891,
+            "median": 9.5,
+            "q1": 4.75,
+            "q3": 13.25
+          }
+        },
+        "B": {
+          "n": 20,
+          "y": {
+            "n": 19,
+            "mean": 13.769473684210526,
+            "sd": 0.9215595096490303,
+            "median": 13.41,
+            "q1": 13.364999999999998,
+            "q3": 14.305
+          },
+          "x1": {
+            "n": 20,
+            "mean": 11.038,
+            "sd": 1.0304480374549398,
+            "median": 11.084,
+            "q1": 10.231,
+            "q3": 11.64
+          },
+          "x2": {
+            "n": 20,
+            "mean": 8.8,
+            "sd": 5.1360439414418035,
+            "median": 8.5,
+            "q1": 4.75,
+            "q3": 13.25
+          }
+        },
+        "C": {
+          "n": 20,
+          "y": {
+            "n": 20,
+            "mean": 18.3215,
+            "sd": 7.5049382163731995,
+            "median": 16.68,
+            "q1": 16.2075,
+            "q3": 17.1525
+          },
+          "x1": {
+            "n": 19,
+            "mean": 14.621894736842107,
+            "sd": 6.282601070458503,
+            "median": 13.284,
+            "q1": 12.526,
+            "q3": 14.154
+          },
+          "x2": {
+            "n": 20,
+            "mean": 8.7,
+            "sd": 4.867723989926428,
+            "median": 8.5,
+            "q1": 4.75,
+            "q3": 12.25
+          }
+        }
+      }
+    }
+  },
+  "assumptions": [
+    {
+      "analysis_id": "A1",
+      "method": "Student t-test",
+      "alpha": 0.05,
+      "normality": [
+        {
+          "group": "A",
+          "n": 19,
+          "method": "Shapiro-Francia",
+          "statistic": 0.911125033574397,
+          "p": 1.0,
+          "passed": true,
+          "note": "small sample (n<20): Shapiro-Francia primary",
+          "secondary": {
+            "method": "D'Agostino-Pearson",
+            "statistic": 1.2630137714422276,
+            "p": 0.5317898504024844
+          }
+        },
+        {
+          "group": "B",
+          "n": 19,
+          "method": "Shapiro-Francia",
+          "statistic": 0.9147666173506342,
+          "p": 1.0,
+          "passed": true,
+          "note": "small sample (n<20): Shapiro-Francia primary",
+          "secondary": {
+            "method": "D'Agostino-Pearson",
+            "statistic": 2.380988952568441,
+            "p": 0.30407087105242125
+          }
+        }
+      ],
+      "variance": {
+        "valid": true,
+        "F": 0.2187987928067244,
+        "df1": 1,
+        "df2": 36,
+        "p": 0.6427761247297803,
+        "method": "Brown-Forsythe (Levene on medians)"
+      },
+      "conclusion": "normality tested per group; variance homogeneity tested with Brown-Forsythe",
+      "normality_conclusion": "all groups normal",
+      "variance_conclusion": "homogeneous (p=0.643)"
+    },
+    {
+      "analysis_id": "A2",
+      "method": "Kruskal-Wallis H test (tie-corrected)",
+      "alpha": 0.05,
+      "normality": [
+        {
+          "group": "A",
+          "n": 19,
+          "method": "Shapiro-Francia",
+          "statistic": 0.911125033574397,
+          "p": 1.0,
+          "passed": true,
+          "note": "small sample (n<20): Shapiro-Francia primary",
+          "secondary": {
+            "method": "D'Agostino-Pearson",
+            "statistic": 1.2630137714422276,
+            "p": 0.5317898504024844
+          }
+        },
+        {
+          "group": "B",
+          "n": 19,
+          "method": "Shapiro-Francia",
+          "statistic": 0.9147666173506342,
+          "p": 1.0,
+          "passed": true,
+          "note": "small sample (n<20): Shapiro-Francia primary",
+          "secondary": {
+            "method": "D'Agostino-Pearson",
+            "statistic": 2.380988952568441,
+            "p": 0.30407087105242125
+          }
+        },
+        {
+          "group": "C",
+          "n": 20,
+          "method": "D'Agostino-Pearson",
+          "statistic": 49.27111459939432,
+          "p": 1.9994631574176783e-11,
+          "passed": false,
+          "note": "n>=20: D'Agostino-Pearson primary; Shapiro-Francia recorded as secondary",
+          "secondary": {
+            "method": "Shapiro-Francia",
+            "statistic": 0.30263105168029575,
+            "p": 1.0
+          }
+        }
+      ],
+      "variance": {
+        "valid": true,
+        "F": 0.9619456918027504,
+        "df1": 2,
+        "df2": 55,
+        "p": 0.3884838554947784,
+        "method": "Brown-Forsythe (Levene on medians)"
+      },
+      "conclusion": "normality per group; Brown-Forsythe for homogeneous variance",
+      "normality_conclusion": "normality not established",
+      "variance_conclusion": "homogeneous (p=0.388)"
+    },
+    {
+      "analysis_id": "A3",
+      "method": "Spearman rank correlation",
+      "alpha": 0.05,
+      "normality": [
+        {
+          "group": "x1",
+          "n": 57,
+          "method": "D'Agostino-Pearson",
+          "statistic": 97.502613050522,
+          "p": 6.723208665803349e-22,
+          "passed": false,
+          "note": "n>=20: D'Agostino-Pearson primary; Shapiro-Francia recorded as secondary",
+          "secondary": {
+            "method": "Shapiro-Francia",
+            "statistic": 0.5086730482536206,
+            "p": 1.5685230891904212e-12
+          }
+        },
+        {
+          "group": "y",
+          "n": 57,
+          "method": "D'Agostino-Pearson",
+          "statistic": 97.60150467154216,
+          "p": 6.398859107989022e-22,
+          "passed": false,
+          "note": "n>=20: D'Agostino-Pearson primary; Shapiro-Francia recorded as secondary",
+          "secondary": {
+            "method": "Shapiro-Francia",
+            "statistic": 0.503044289577169,
+            "p": 1.3176126856251358e-12
+          }
+        }
+      ],
+      "variance": {
+        "valid": null,
+        "note": "not applicable to correlation"
+      },
+      "conclusion": "normality of both variables checked; linearity and no influential outliers are assumed but not formally tested",
+      "normality_conclusion": "normality not established",
+      "variance_conclusion": ""
+    },
+    {
+      "analysis_id": "A4",
+      "method": "Chi-square test of independence",
+      "alpha": 0.05,
+      "normality": [],
+      "variance": {
+        "valid": null,
+        "note": "not applicable to categorical data"
+      },
+      "conclusion": "expected-count rule checked; independent observations assumed",
+      "normality_conclusion": "",
+      "variance_conclusion": "expected counts: min=15.00, cells<5=0/4"
+    }
+  ],
+  "tests": [
+    {
+      "analysis_id": "A1",
+      "kind": "two_group",
+      "label": "y by group",
+      "focus": true,
+      "outcome": "y",
+      "group": "group",
+      "levels": [
+        "A",
+        "B"
+      ],
+      "x": null,
+      "y": null,
+      "status": "ok",
+      "groups": [
+        {
+          "level": "A",
+          "n": 19,
+          "mean": 10.839473684210526,
+          "sd": 0.8596153770676904,
+          "se": 0.19720929257640385,
+          "median": 10.57,
+          "q1": 10.524999999999999,
+          "q3": 11.465,
+          "iqr": 0.9400000000000013,
+          "min": 9.63,
+          "max": 12.37,
+          "skewness": 0.14211904685917293,
+          "kurtosis_raw": 2.14288338288389,
+          "kurtosis_excess": -0.8571166171161102,
+          "mean_ci": [
+            10.425152334896417,
+            11.253795033524636
+          ]
+        },
+        {
+          "level": "B",
+          "n": 19,
+          "mean": 13.769473684210526,
+          "sd": 0.9215595096490303,
+          "se": 0.21142025121152733,
+          "median": 13.41,
+          "q1": 13.364999999999998,
+          "q3": 14.305,
+          "iqr": 0.9400000000000013,
+          "min": 12.47,
+          "max": 15.21,
+          "skewness": 0.06089145938471743,
+          "kurtosis_raw": 1.955558673111034,
+          "kurtosis_excess": -1.044441326888966,
+          "mean_ci": [
+            13.325296218686931,
+            14.21365114973412
+          ]
+        }
+      ],
+      "assumptions": {
+        "normality": [
+          {
+            "group": "A",
+            "n": 19,
+            "method": "Shapiro-Francia",
+            "statistic": 0.911125033574397,
+            "p": 1.0,
+            "passed": true,
+            "note": "small sample (n<20): Shapiro-Francia primary",
+            "secondary": {
+              "method": "D'Agostino-Pearson",
+              "statistic": 1.2630137714422276,
+              "p": 0.5317898504024844
+            }
+          },
+          {
+            "group": "B",
+            "n": 19,
+            "method": "Shapiro-Francia",
+            "statistic": 0.9147666173506342,
+            "p": 1.0,
+            "passed": true,
+            "note": "small sample (n<20): Shapiro-Francia primary",
+            "secondary": {
+              "method": "D'Agostino-Pearson",
+              "statistic": 2.380988952568441,
+              "p": 0.30407087105242125
+            }
+          }
+        ],
+        "variance": {
+          "valid": true,
+          "F": 0.2187987928067244,
+          "df1": 1,
+          "df2": 36,
+          "p": 0.6427761247297803,
+          "method": "Brown-Forsythe (Levene on medians)"
+        },
+        "alpha": 0.05,
+        "conclusion": "normality tested per group; variance homogeneity tested with Brown-Forsythe",
+        "normality_conclusion": "all groups normal",
+        "variance_conclusion": "homogeneous (p=0.643)"
+      },
+      "method": "Student t-test",
+      "method_selection": {
+        "selected": "student",
+        "reason": "normality satisfied and variances homogeneous (Brown-Forsythe p=0.643): Student t-test selected",
+        "explicit": false,
+        "normality_rule": "normality per group (alpha=0.05)",
+        "variance_rule": "Brown-Forsythe p>=alpha keeps equal-variance test"
+      },
+      "n": 38,
+      "statistic": {
+        "name": "t",
+        "value": -10.134221348395846,
+        "df": 36
+      },
+      "p_value": 4.345436233319282e-12,
+      "alpha": 0.05,
+      "effect_size": {
+        "name": "hedges_g",
+        "value": -3.2189970697436103,
+        "cohens_d": -3.287975578380973,
+        "ci_low": -4.400513073165056,
+        "ci_high": -2.584960748315803,
+        "magnitude": "very large",
+        "benchmark": "Cohen: 0.2 small, 0.5 medium, 0.8 large",
+        "bootstrap_reps": 1000,
+        "direction": "group1_minus_group2",
+        "ci_method": "percentile bootstrap (fixed seed 20323731)"
+      },
+      "estimate": {
+        "type": "mean_difference",
+        "value": -2.9299999999999997,
+        "ci_low": -3.5163613215645126,
+        "ci_high": -2.343638678435487,
+        "se": 0.2891194004227855,
+        "direction": "A - B"
+      },
+      "direction": "negative",
+      "significant": true,
+      "interpretation": "A (mean 10.839, SD 0.860, n=19) vs B (mean 13.769, SD 0.922, n=19): mean difference -2.930 (95% CI -3.516 to -2.344); Student t-test t(36) = -10.134, p < 0.001; Hedges' g = -3.219 (very large; 95% bootstrap CI -4.401 to -2.585). This difference is statistically significant at alpha=0.05. The effect size is very large; the difference is both statistically and practically meaningful under conventional benchmarks, pending domain confirmation. In the family of 4 primary tests, Holm-adjusted p = p < 0.001 and BH-adjusted p = 8.69e-12 (the primary decision should use the adjusted p).",
+      "p_adj_holm": 1.3036308699957846e-11,
+      "p_adj_bh": 8.690872466638564e-12,
+      "significant_adj_holm": true,
+      "significant_adj_bh": true,
+      "limitations": []
+    },
+    {
+      "analysis_id": "A2",
+      "kind": "multi_group",
+      "label": "y by group",
+      "focus": true,
+      "outcome": "y",
+      "group": "group",
+      "levels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "x": null,
+      "y": null,
+      "status": "ok",
+      "groups": [
+        {
+          "level": "A",
+          "n": 19,
+          "mean": 10.839473684210526,
+          "sd": 0.8596153770676904,
+          "se": 0.19720929257640385,
+          "median": 10.57,
+          "q1": 10.524999999999999,
+          "q3": 11.465,
+          "iqr": 0.9400000000000013,
+          "min": 9.63,
+          "max": 12.37,
+          "skewness": 0.14211904685917293,
+          "kurtosis_raw": 2.14288338288389,
+          "kurtosis_excess": -0.8571166171161102,
+          "mean_ci": [
+            10.425152334896417,
+            11.253795033524636
+          ]
+        },
+        {
+          "level": "B",
+          "n": 19,
+          "mean": 13.769473684210526,
+          "sd": 0.9215595096490303,
+          "se": 0.21142025121152733,
+          "median": 13.41,
+          "q1": 13.364999999999998,
+          "q3": 14.305,
+          "iqr": 0.9400000000000013,
+          "min": 12.47,
+          "max": 15.21,
+          "skewness": 0.06089145938471743,
+          "kurtosis_raw": 1.955558673111034,
+          "kurtosis_excess": -1.044441326888966,
+          "mean_ci": [
+            13.325296218686931,
+            14.21365114973412
+          ]
+        },
+        {
+          "level": "C",
+          "n": 20,
+          "mean": 18.3215,
+          "sd": 7.5049382163731995,
+          "se": 1.67815520187465,
+          "median": 16.68,
+          "q1": 16.2075,
+          "q3": 17.1525,
+          "iqr": 0.9450000000000003,
+          "min": 15.31,
+          "max": 50.0,
+          "skewness": 4.041084026801743,
+          "kurtosis_raw": 17.593885891683378,
+          "kurtosis_excess": 14.593885891683378,
+          "mean_ci": [
+            14.809080795445936,
+            21.833919204554064
+          ]
+        }
+      ],
+      "assumptions": {
+        "normality": [
+          {
+            "group": "A",
+            "n": 19,
+            "method": "Shapiro-Francia",
+            "statistic": 0.911125033574397,
+            "p": 1.0,
+            "passed": true,
+            "note": "small sample (n<20): Shapiro-Francia primary",
+            "secondary": {
+              "method": "D'Agostino-Pearson",
+              "statistic": 1.2630137714422276,
+              "p": 0.5317898504024844
+            }
+          },
+          {
+            "group": "B",
+            "n": 19,
+            "method": "Shapiro-Francia",
+            "statistic": 0.9147666173506342,
+            "p": 1.0,
+            "passed": true,
+            "note": "small sample (n<20): Shapiro-Francia primary",
+            "secondary": {
+              "method": "D'Agostino-Pearson",
+              "statistic": 2.380988952568441,
+              "p": 0.30407087105242125
+            }
+          },
+          {
+            "group": "C",
+            "n": 20,
+            "method": "D'Agostino-Pearson",
+            "statistic": 49.27111459939432,
+            "p": 1.9994631574176783e-11,
+            "passed": false,
+            "note": "n>=20: D'Agostino-Pearson primary; Shapiro-Francia recorded as secondary",
+            "secondary": {
+              "method": "Shapiro-Francia",
+              "statistic": 0.30263105168029575,
+              "p": 1.0
+            }
+          }
+        ],
+        "variance": {
+          "valid": true,
+          "F": 0.9619456918027504,
+          "df1": 2,
+          "df2": 55,
+          "p": 0.3884838554947784,
+          "method": "Brown-Forsythe (Levene on medians)"
+        },
+        "alpha": 0.05,
+        "conclusion": "normality per group; Brown-Forsythe for homogeneous variance",
+        "normality_conclusion": "normality not established",
+        "variance_conclusion": "homogeneous (p=0.388)"
+      },
+      "method": "Kruskal-Wallis H test (tie-corrected)",
+      "method_selection": {
+        "selected": "kruskal",
+        "reason": "normality not established for group(s) C: nonparametric Kruskal-Wallis selected",
+        "explicit": false,
+        "normality_rule": "normality per group (alpha=0.05)",
+        "variance_rule": "Brown-Forsythe p>=alpha keeps ANOVA; otherwise nonparametric"
+      },
+      "n": 58,
+      "statistic": {
+        "name": "H",
+        "value": 50.67036820572764,
+        "df": 2
+      },
+      "p_value": 9.932746372342467e-12,
+      "alpha": 0.05,
+      "effect_size": {
+        "name": "epsilon_squared",
+        "value": 0.8889538281706604,
+        "ci_low": 0.8898023277295399,
+        "ci_high": 0.8898023277295399,
+        "magnitude": "large",
+        "benchmark": "Cohen: 0.01 small, 0.06 medium, 0.14 large",
+        "bootstrap_reps": 1000,
+        "ci_method": "percentile bootstrap (fixed seed 20261156)",
+        "direction": "group_difference_rank_share"
+      },
+      "estimate": {
+        "type": "epsilon_squared",
+        "value": 0.8889538281706604,
+        "ci_low": 0.8898023277295399,
+        "ci_high": 0.8898023277295399
+      },
+      "direction": "some_groups_differ",
+      "significant": true,
+      "interpretation": "Kruskal-Wallis across 3 groups (A: median 10.570 (IQR 10.525-11.465, n=19), B: median 13.410 (IQR 13.365-14.305, n=19), C: median 16.680 (IQR 16.207-17.152, n=20); n=58): H(2) = 50.670, p < 0.001; epsilon-squared = 0.889 (large; 95% bootstrap CI 0.890 to 0.890). The omnibus difference is statistically significant at alpha=0.05. The effect size is large; the difference is both statistically and practically meaningful under conventional benchmarks, pending domain confirmation. In the family of 4 primary tests, Holm-adjusted p = p < 0.001 and BH-adjusted p = 1.32e-11 (the primary decision should use the adjusted p).",
+      "posthoc": [
+        {
+          "pair": "A vs B",
+          "method": "Mann-Whitney U test (normal approximation, tie-corrected, continuity corrected)",
+          "statistic": {
+            "name": "U",
+            "value": 0.0,
+            "z": -5.255054490554802
+          },
+          "p_value": 1.4798065128829307e-07,
+          "estimate": {
+            "type": "median_difference",
+            "value": -2.84
+          },
+          "effect_size": {
+            "name": "rank_biserial",
+            "value": -1.0,
+            "magnitude": "large"
+          },
+          "p_adj_holm": 3.0370944692492685e-07,
+          "p_adj_bh": 1.4798065128829307e-07,
+          "significant_adj_holm": true
+        },
+        {
+          "pair": "A vs C",
+          "method": "Mann-Whitney U test (normal approximation, tie-corrected, continuity corrected)",
+          "statistic": {
+            "name": "U",
+            "value": 0.0,
+            "z": -5.3244903388419305
+          },
+          "p_value": 1.0123648230830895e-07,
+          "estimate": {
+            "type": "median_difference",
+            "value": -6.109999999999999
+          },
+          "effect_size": {
+            "name": "rank_biserial",
+            "value": -1.0,
+            "magnitude": "large"
+          },
+          "p_adj_holm": 3.0370944692492685e-07,
+          "p_adj_bh": 1.4798065128829307e-07,
+          "significant_adj_holm": true
+        },
+        {
+          "pair": "B vs C",
+          "method": "Mann-Whitney U test (normal approximation, tie-corrected, continuity corrected)",
+          "statistic": {
+            "name": "U",
+            "value": 0.0,
+            "z": -5.3244903388419305
+          },
+          "p_value": 1.0123648230830895e-07,
+          "estimate": {
+            "type": "median_difference",
+            "value": -3.2699999999999996
+          },
+          "effect_size": {
+            "name": "rank_biserial",
+            "value": -1.0,
+            "magnitude": "large"
+          },
+          "p_adj_holm": 3.0370944692492685e-07,
+          "p_adj_bh": 1.4798065128829307e-07,
+          "significant_adj_holm": true
+        }
+      ],
+      "p_adj_holm": 1.9865492744684934e-11,
+      "p_adj_bh": 1.3243661829789957e-11,
+      "significant_adj_holm": true,
+      "significant_adj_bh": true,
+      "limitations": [
+        "omnibus tests do not identify which groups differ; see post-hoc comparisons"
+      ]
+    },
+    {
+      "analysis_id": "A3",
+      "kind": "correlation",
+      "label": "x1 vs y",
+      "focus": true,
+      "outcome": "y",
+      "group": null,
+      "levels": null,
+      "x": "x1",
+      "y": "y",
+      "status": "ok",
+      "method": "Spearman rank correlation",
+      "method_selection": {
+        "selected": "spearman",
+        "reason": "normality not established (or small n): Spearman rank correlation selected",
+        "explicit": false,
+        "normality_rule": "normality of both variables (alpha=0.05)",
+        "variance_rule": "n/a"
+      },
+      "n": 57,
+      "groups": [],
+      "statistic": {
+        "name": "rho",
+        "value": 0.9526834327197303,
+        "t": 23.243815624432575,
+        "df": 55
+      },
+      "p_value": 4.029983549680846e-30,
+      "alpha": 0.05,
+      "effect_size": {
+        "name": "rho",
+        "value": 0.9526834327197303,
+        "ci_low": 0.917378220849318,
+        "ci_high": 0.9640609501179326,
+        "r_squared": 0.9076057229786489,
+        "magnitude": "large",
+        "benchmark": "Cohen: 0.1 small, 0.3 medium, 0.5 large (Cramér's V thresholds depend on df)",
+        "bootstrap_reps": 1000,
+        "ci_method": "percentile bootstrap (fixed seed 20324376)",
+        "direction": "positive"
+      },
+      "estimate": {
+        "type": "correlation",
+        "value": 0.9526834327197303,
+        "ci_low": 0.917378220849318,
+        "ci_high": 0.9640609501179326,
+        "r_squared": 0.9076057229786489
+      },
+      "assumptions": {
+        "normality": [
+          {
+            "group": "x1",
+            "n": 57,
+            "method": "D'Agostino-Pearson",
+            "statistic": 97.502613050522,
+            "p": 6.723208665803349e-22,
+            "passed": false,
+            "note": "n>=20: D'Agostino-Pearson primary; Shapiro-Francia recorded as secondary",
+            "secondary": {
+              "method": "Shapiro-Francia",
+              "statistic": 0.5086730482536206,
+              "p": 1.5685230891904212e-12
+            }
+          },
+          {
+            "group": "y",
+            "n": 57,
+            "method": "D'Agostino-Pearson",
+            "statistic": 97.60150467154216,
+            "p": 6.398859107989022e-22,
+            "passed": false,
+            "note": "n>=20: D'Agostino-Pearson primary; Shapiro-Francia recorded as secondary",
+            "secondary": {
+              "method": "Shapiro-Francia",
+              "statistic": 0.503044289577169,
+              "p": 1.3176126856251358e-12
+            }
+          }
+        ],
+        "variance": {
+          "valid": null,
+          "note": "not applicable to correlation"
+        },
+        "alpha": 0.05,
+        "conclusion": "normality of both variables checked; linearity and no influential outliers are assumed but not formally tested",
+        "normality_conclusion": "normality not established"
+      },
+      "direction": "positive",
+      "significant": true,
+      "pearson": {
+        "r": 0.9907703583119554,
+        "p": 1.9922069006669108e-49,
+        "ci": [
+          0.9843165233714469,
+          0.9945756653521268
+        ]
+      },
+      "spearman": {
+        "rho": 0.9526834327197303,
+        "p": 4.029983549680846e-30,
+        "ci": [
+          0.9206587016009338,
+          0.9719705805227836
+        ]
+      },
+      "limitations": [
+        "correlation does not imply causation",
+        "association may be confounded or non-linear"
+      ],
+      "interpretation": "Spearman rank correlation between x1 and y (n=57 complete pairs): rho = 0.953 (95% CI 0.917 to 0.964), r-squared = 0.908, p < 0.001. The association is statistically significant at alpha=0.05. This is a correlation, not evidence of causation; check for confounding, non-linearity and influential outliers. In the family of 4 primary tests, Holm-adjusted p = p < 0.001 and BH-adjusted p = 1.61e-29 (the primary decision should use the adjusted p).",
+      "p_adj_holm": 1.6119934198723383e-29,
+      "p_adj_bh": 1.6119934198723383e-29,
+      "significant_adj_holm": true,
+      "significant_adj_bh": true
+    },
+    {
+      "analysis_id": "A4",
+      "kind": "association",
+      "label": "cat x resp",
+      "focus": true,
+      "outcome": "resp",
+      "group": null,
+      "levels": [
+        "high",
+        "low"
+      ],
+      "x": "cat",
+      "y": "resp",
+      "status": "ok",
+      "method": "Chi-square test of independence",
+      "method_selection": {
+        "selected": "chi_square",
+        "reason": "all expected counts >=5 (or table larger than 2x2): chi-square selected",
+        "explicit": false,
+        "normality_rule": "n/a (categorical)",
+        "variance_rule": "n/a"
+      },
+      "n": 60,
+      "groups": [],
+      "table": {
+        "rows": [
+          "high",
+          "low"
+        ],
+        "cols": [
+          "no",
+          "yes"
+        ],
+        "counts": [
+          [
+            6,
+            24
+          ],
+          [
+            24,
+            6
+          ]
+        ],
+        "expected": [
+          [
+            15.0,
+            15.0
+          ],
+          [
+            15.0,
+            15.0
+          ]
+        ]
+      },
+      "statistic": {
+        "name": "chi2",
+        "value": 21.6,
+        "df": 1
+      },
+      "p_value": 3.358518329328544e-06,
+      "alpha": 0.05,
+      "chi_square": {
+        "chi2": 21.6,
+        "df": 1,
+        "p": 3.358518329328544e-06,
+        "min_expected": 15.0,
+        "cells_expected_lt5": 0,
+        "expected_lt5_share": 0.0
+      },
+      "effect_size": {
+        "name": "cramers_v",
+        "value": 0.6000000000000001,
+        "ci_low": 0.38902337784255137,
+        "ci_high": 0.8003485024151047,
+        "magnitude": "large",
+        "benchmark": "Cohen: 0.1 small, 0.3 medium, 0.5 large (Cramér's V thresholds depend on df)",
+        "bootstrap_reps": 1000,
+        "ci_method": "percentile bootstrap (fixed seed 20284805)",
+        "direction": "association_strength"
+      },
+      "estimate": {
+        "type": "cramers_v",
+        "value": 0.6000000000000001,
+        "ci_low": 0.38902337784255137,
+        "ci_high": 0.8003485024151047
+      },
+      "assumptions": {
+        "normality": [],
+        "variance": {
+          "valid": null,
+          "note": "not applicable to categorical data"
+        },
+        "alpha": 0.05,
+        "conclusion": "expected-count rule checked; independent observations assumed",
+        "variance_conclusion": "expected counts: min=15.00, cells<5=0/4"
+      },
+      "direction": "association_present",
+      "significant": true,
+      "limitations": [
+        "association is not causation",
+        "sparse cells reduce reliability of the statistic"
+      ],
+      "interpretation": "Contingency table of cat (rows: high, low) by resp (cols: no, yes), n=60: chi-square(1) = 21.600, p < 0.001; Cramer's V = 0.600 (large; 95% bootstrap CI 0.389 to 0.800); minimum expected count 15.00, 0 cells <5. The association is statistically significant at alpha=0.05. Cross-tabular association does not establish causation; check confounding and study design. In the family of 4 primary tests, Holm-adjusted p = p < 0.001 and BH-adjusted p = 3.36e-06 (the primary decision should use the adjusted p).",
+      "p_adj_holm": 3.358518329328544e-06,
+      "p_adj_bh": 3.358518329328544e-06,
+      "significant_adj_holm": true,
+      "significant_adj_bh": true
+    }
+  ],
+  "effect_sizes": [
+    {
+      "analysis_id": "A1",
+      "kind": "two_group",
+      "label": "y by group",
+      "outcome": "y",
+      "group": "group",
+      "x": null,
+      "y": null,
+      "contrast": "y by group",
+      "effect_size": "hedges_g",
+      "value": -3.2189970697436103,
+      "ci_low": -4.400513073165056,
+      "ci_high": -2.584960748315803,
+      "magnitude": "very large",
+      "benchmark": "Cohen: 0.2 small, 0.5 medium, 0.8 large",
+      "ci_method": "percentile bootstrap (fixed seed 20323731)",
+      "r_squared": null
+    },
+    {
+      "analysis_id": "A2",
+      "kind": "multi_group",
+      "label": "y by group",
+      "outcome": "y",
+      "group": "group",
+      "x": null,
+      "y": null,
+      "contrast": "y by group",
+      "effect_size": "epsilon_squared",
+      "value": 0.8889538281706604,
+      "ci_low": 0.8898023277295399,
+      "ci_high": 0.8898023277295399,
+      "magnitude": "large",
+      "benchmark": "Cohen: 0.01 small, 0.06 medium, 0.14 large",
+      "ci_method": "percentile bootstrap (fixed seed 20261156)",
+      "r_squared": null
+    },
+    {
+      "analysis_id": "A3",
+      "kind": "correlation",
+      "label": "x1 vs y",
+      "outcome": "y",
+      "group": null,
+      "x": "x1",
+      "y": "y",
+      "contrast": "x1 vs y",
+      "effect_size": "rho",
+      "value": 0.9526834327197303,
+      "ci_low": 0.917378220849318,
+      "ci_high": 0.9640609501179326,
+      "magnitude": "large",
+      "benchmark": "Cohen: 0.1 small, 0.3 medium, 0.5 large (Cramér's V thresholds depend on df)",
+      "ci_method": "percentile bootstrap (fixed seed 20324376)",
+      "r_squared": 0.9076057229786489
+    },
+    {
+      "analysis_id": "A4",
+      "kind": "association",
+      "label": "cat x resp",
+      "outcome": "resp",
+      "group": null,
+      "x": "cat",
+      "y": "resp",
+      "contrast": "cat x resp",
+      "effect_size": "cramers_v",
+      "value": 0.6000000000000001,
+      "ci_low": 0.38902337784255137,
+      "ci_high": 0.8003485024151047,
+      "magnitude": "large",
+      "benchmark": "Cohen: 0.1 small, 0.3 medium, 0.5 large (Cramér's V thresholds depend on df)",
+      "ci_method": "percentile bootstrap (fixed seed 20284805)",
+      "r_squared": null
+    }
+  ],
+  "multiple_comparisons": {
+    "family": "primary",
+    "n_tests": 4,
+    "methods": [
+      "holm",
+      "bh"
+    ],
+    "alpha": 0.05,
+    "note": "primary family = all testable primary analyses; post-hoc families adjusted separately"
+  },
+  "figures": [
+    {
+      "figure_id": "fig_a1",
+      "analysis_id": "A1",
+      "kind": "two_group",
+      "file": "figures/fig_a1.svg",
+      "title": "A1 — y by group",
+      "caption": "Group means of y by group with 95% CI error bars; Student t-test, p=<0.001, hedges_g=-3.219.",
+      "svg_bytes": 3004
+    },
+    {
+      "figure_id": "fig_a2",
+      "analysis_id": "A2",
+      "kind": "multi_group",
+      "file": "figures/fig_a2.svg",
+      "title": "A2 — y by group",
+      "caption": "Group means of y by group with 95% CI error bars; Kruskal-Wallis H test (tie-corrected), p=<0.001, epsilon_squared=0.889.",
+      "svg_bytes": 3674
+    },
+    {
+      "figure_id": "fig_a3",
+      "analysis_id": "A3",
+      "kind": "correlation",
+      "file": "figures/fig_a3.svg",
+      "title": "A3 — x1 vs y",
+      "caption": "Scatter of y vs x1 (n=57) with least-squares line; rho=0.953, p=<0.001.",
+      "svg_bytes": 6606
+    },
+    {
+      "figure_id": "fig_a4",
+      "analysis_id": "A4",
+      "kind": "association",
+      "file": "figures/fig_a4.svg",
+      "title": "A4 — cat x resp",
+      "caption": "Row-percentage distribution of ['no', 'yes'] across levels of ['high', 'low']; Chi-square test of independence, p=<0.001, Cramer's V=0.600.",
+      "svg_bytes": 2978
+    }
+  ],
+  "gaps": [
+    {
+      "analysis_id": "A2",
+      "gap": "omnibus tests do not identify which groups differ; see post-hoc comparisons",
+      "type": "limitation"
+    },
+    {
+      "analysis_id": "A2",
+      "gap": "normality rejected for group C (D'Agostino-Pearson p=2.00e-11)",
+      "type": "assumption_violation"
+    },
+    {
+      "analysis_id": "A3",
+      "gap": "correlation does not imply causation",
+      "type": "limitation"
+    },
+    {
+      "analysis_id": "A3",
+      "gap": "association may be confounded or non-linear",
+      "type": "limitation"
+    },
+    {
+      "analysis_id": "A3",
+      "gap": "normality rejected for group x1 (D'Agostino-Pearson p=6.72e-22)",
+      "type": "assumption_violation"
+    },
+    {
+      "analysis_id": "A3",
+      "gap": "normality rejected for group y (D'Agostino-Pearson p=6.40e-22)",
+      "type": "assumption_violation"
+    },
+    {
+      "analysis_id": "A4",
+      "gap": "association is not causation",
+      "type": "limitation"
+    },
+    {
+      "analysis_id": "A4",
+      "gap": "sparse cells reduce reliability of the statistic",
+      "type": "limitation"
+    },
+    {
+      "analysis_id": null,
+      "gap": "missing values present; available-case analysis used, no imputation",
+      "type": "missing_data"
+    },
+    {
+      "analysis_id": null,
+      "gap": "key column id has duplicate values (kept; manual review needed)",
+      "type": "cleaning_warning"
+    },
+    {
+      "analysis_id": null,
+      "gap": "units from data dictionary: y=score, x1=units, x2=units",
+      "type": "cleaning_warning"
+    }
+  ],
+  "notes": [
+    "all statistics computed with the pure-stdlib engine in statlib.py",
+    "effect-size CIs for standardized effect sizes are percentile bootstrap with fixed seeds (deterministic)",
+    "interpretations separate statistical significance from practical importance and avoid causal claims"
+  ]
+}

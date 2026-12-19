@@ -1,0 +1,250 @@
+{
+  "schema": "statistical-cleaning-log/1.0",
+  "case_id": "SYN-STAT-01",
+  "n_rows_raw": 61,
+  "n_rows_after_exact_dedup": 60,
+  "n_rows_analysis": 60,
+  "exact_duplicates": {
+    "count_rows": 1,
+    "rows": [
+      60
+    ],
+    "action": "removed (kept first occurrence)",
+    "columns_compared": [
+      "id",
+      "group",
+      "y",
+      "x1",
+      "x2",
+      "cat",
+      "resp"
+    ]
+  },
+  "key_duplicates": {
+    "key_column": "id",
+    "n_duplicate_rows": 2,
+    "duplicate_values": [
+      {
+        "value": "1.0",
+        "n": 2
+      }
+    ]
+  },
+  "missing": {
+    "per_column": {
+      "id": {
+        "missing": 0,
+        "pct": 0.0,
+        "dtype": "numeric",
+        "role": "id"
+      },
+      "group": {
+        "missing": 0,
+        "pct": 0.0,
+        "dtype": "categorical",
+        "role": "analysis"
+      },
+      "y": {
+        "missing": 2,
+        "pct": 3.33,
+        "dtype": "numeric",
+        "role": "analysis"
+      },
+      "x1": {
+        "missing": 1,
+        "pct": 1.67,
+        "dtype": "numeric",
+        "role": "analysis"
+      },
+      "x2": {
+        "missing": 0,
+        "pct": 0.0,
+        "dtype": "numeric",
+        "role": "analysis"
+      },
+      "cat": {
+        "missing": 0,
+        "pct": 0.0,
+        "dtype": "categorical",
+        "role": "analysis"
+      },
+      "resp": {
+        "missing": 0,
+        "pct": 0.0,
+        "dtype": "categorical",
+        "role": "analysis"
+      }
+    },
+    "complete_rows": 57,
+    "rows_with_missing": 3,
+    "total_cells": 360,
+    "missing_cells": 3
+  },
+  "high_missing_columns": [],
+  "coercion_errors": {
+    "total": 0,
+    "per_column": {},
+    "action": "treated as missing; no row silently edited"
+  },
+  "out_of_range": [],
+  "outliers": {
+    "y": {
+      "n": 58,
+      "iqr": {
+        "low": 4.370000000000001,
+        "high": 23.31,
+        "n": 1,
+        "rows": [
+          59
+        ],
+        "values": [
+          50.0
+        ]
+      },
+      "modified_z": {
+        "n": 1,
+        "rows": [
+          59
+        ],
+        "values": [
+          50.0
+        ],
+        "threshold": 3.5
+      }
+    },
+    "x1": {
+      "n": 59,
+      "iqr": {
+        "low": 3.9789999999999983,
+        "high": 17.987000000000002,
+        "n": 1,
+        "rows": [
+          59
+        ],
+        "values": [
+          40.2
+        ]
+      },
+      "modified_z": {
+        "n": 1,
+        "rows": [
+          59
+        ],
+        "values": [
+          40.2
+        ],
+        "threshold": 3.5
+      }
+    },
+    "x2": {
+      "n": 60,
+      "iqr": {
+        "low": -7.625,
+        "high": 25.375,
+        "n": 0,
+        "rows": [],
+        "values": []
+      },
+      "modified_z": {
+        "n": 0,
+        "rows": [],
+        "values": [],
+        "threshold": 3.5
+      }
+    }
+  },
+  "outlier_action": "flagged only (not removed); analyses use all kept rows",
+  "excluded_outlier_rows": [],
+  "unit_notes": {
+    "unit_note_count": 0,
+    "examples": [],
+    "units": {
+      "y": "score",
+      "x1": "units",
+      "x2": "units"
+    }
+  },
+  "analysis_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+  ],
+  "rules_applied": [
+    "exact duplicate rows removed (first occurrence kept)",
+    "missing values are not imputed and never treated as zero; available-case analysis per test",
+    "outliers detected with IQR (Q1-1.5*IQR, Q3+1.5*IQR) and modified z-score (MAD, |0.6745*(x-median)/MAD|>3.5)",
+    "outliers are flagged, not removed, unless plan.flags.exclude_outliers=true",
+    "numeric cells that fail parsing are coerced to missing and counted as coercion errors"
+  ],
+  "flags": [
+    "exact_duplicates_removed",
+    "key_duplicates_kept",
+    "outliers_flagged_not_removed"
+  ],
+  "warnings": [
+    "key column id has duplicate values (kept; manual review needed)",
+    "units from data dictionary: y=score, x1=units, x2=units"
+  ],
+  "gaps": [
+    "missingness mechanism (MCAR/MAR/MNAR) cannot be verified from the data alone",
+    "duplicate rows are detected structurally; whether they are true repeats cannot be confirmed",
+    "outliers are statistical flags, not verified data-entry errors"
+  ]
+}

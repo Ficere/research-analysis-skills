@@ -1,0 +1,243 @@
+{
+  "schema": "statistical-descriptives/1.0",
+  "case_id": "SYN-STAT-01",
+  "alpha": 0.05,
+  "numeric": {
+    "y": {
+      "n": 58,
+      "mean": 14.379310344827585,
+      "sd": 5.387945239327917,
+      "se": 0.7074718698196728,
+      "median": 13.84,
+      "q1": 11.4725,
+      "q3": 16.2075,
+      "iqr": 4.734999999999999,
+      "min": 9.63,
+      "max": 50.0,
+      "skewness": 5.035115673923528,
+      "kurtosis_raw": 34.20924605803584,
+      "kurtosis_excess": 31.209246058035838,
+      "n_total": 60,
+      "n_missing": 2,
+      "missing_pct": 3.33,
+      "unit": "score",
+      "role": "analysis",
+      "description": "primary outcome score",
+      "mean_ci95": [
+        12.962622362093674,
+        15.795998327561497
+      ],
+      "outliers_iqr": 1,
+      "outliers_modified_z": 1
+    },
+    "x1": {
+      "n": 59,
+      "mean": 11.36671186440678,
+      "sd": 4.3595304676427125,
+      "se": 0.5675625239701265,
+      "median": 11.028,
+      "q1": 9.232,
+      "q3": 12.734,
+      "iqr": 3.5020000000000007,
+      "min": 6.1,
+      "max": 40.2,
+      "skewness": 4.9563070186901825,
+      "kurtosis_raw": 33.69344913786241,
+      "kurtosis_excess": 30.69344913786241,
+      "n_total": 60,
+      "n_missing": 1,
+      "missing_pct": 1.67,
+      "unit": "units",
+      "role": "analysis",
+      "description": "correlated covariate",
+      "mean_ci95": [
+        10.230612036830182,
+        12.502811691983377
+      ],
+      "outliers_iqr": 1,
+      "outliers_modified_z": 1
+    },
+    "x2": {
+      "n": 60,
+      "mean": 8.8,
+      "sd": 4.956762201823255,
+      "se": 0.6399152486257291,
+      "median": 9.0,
+      "q1": 4.75,
+      "q3": 13.0,
+      "iqr": 8.25,
+      "min": 1.0,
+      "max": 17.0,
+      "skewness": 0.016033249436053856,
+      "kurtosis_raw": 1.7761063111267048,
+      "kurtosis_excess": -1.2238936888732952,
+      "n_total": 60,
+      "n_missing": 0,
+      "missing_pct": 0.0,
+      "unit": "units",
+      "role": "analysis",
+      "description": "unrelated covariate",
+      "mean_ci95": [
+        7.519532545131719,
+        10.080467454868282
+      ],
+      "outliers_iqr": 0,
+      "outliers_modified_z": 0
+    }
+  },
+  "categorical": {
+    "group": {
+      "n": 60,
+      "n_total": 60,
+      "n_missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 3,
+      "unit": "",
+      "description": "experimental group",
+      "counts": [
+        {
+          "value": "A",
+          "n": 20,
+          "pct": 33.33
+        },
+        {
+          "value": "B",
+          "n": 20,
+          "pct": 33.33
+        },
+        {
+          "value": "C",
+          "n": 20,
+          "pct": 33.33
+        }
+      ]
+    },
+    "cat": {
+      "n": 60,
+      "n_total": 60,
+      "n_missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 2,
+      "unit": "",
+      "description": "categorical factor",
+      "counts": [
+        {
+          "value": "high",
+          "n": 30,
+          "pct": 50.0
+        },
+        {
+          "value": "low",
+          "n": 30,
+          "pct": 50.0
+        }
+      ]
+    },
+    "resp": {
+      "n": 60,
+      "n_total": 60,
+      "n_missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 2,
+      "unit": "",
+      "description": "binary response",
+      "counts": [
+        {
+          "value": "no",
+          "n": 30,
+          "pct": 50.0
+        },
+        {
+          "value": "yes",
+          "n": 30,
+          "pct": 50.0
+        }
+      ]
+    }
+  },
+  "by_group": {
+    "group": {
+      "A": {
+        "n": 20,
+        "y": {
+          "n": 19,
+          "mean": 10.839473684210526,
+          "sd": 0.8596153770676904,
+          "median": 10.57,
+          "q1": 10.524999999999999,
+          "q3": 11.465
+        },
+        "x1": {
+          "n": 20,
+          "mean": 8.603,
+          "sd": 0.9007055713804537,
+          "median": 8.66,
+          "q1": 8.104,
+          "q3": 9.204
+        },
+        "x2": {
+          "n": 20,
+          "mean": 8.9,
+          "sd": 5.118593556827891,
+          "median": 9.5,
+          "q1": 4.75,
+          "q3": 13.25
+        }
+      },
+      "B": {
+        "n": 20,
+        "y": {
+          "n": 19,
+          "mean": 13.769473684210526,
+          "sd": 0.9215595096490303,
+          "median": 13.41,
+          "q1": 13.364999999999998,
+          "q3": 14.305
+        },
+        "x1": {
+          "n": 20,
+          "mean": 11.038,
+          "sd": 1.0304480374549398,
+          "median": 11.084,
+          "q1": 10.231,
+          "q3": 11.64
+        },
+        "x2": {
+          "n": 20,
+          "mean": 8.8,
+          "sd": 5.1360439414418035,
+          "median": 8.5,
+          "q1": 4.75,
+          "q3": 13.25
+        }
+      },
+      "C": {
+        "n": 20,
+        "y": {
+          "n": 20,
+          "mean": 18.3215,
+          "sd": 7.5049382163731995,
+          "median": 16.68,
+          "q1": 16.2075,
+          "q3": 17.1525
+        },
+        "x1": {
+          "n": 19,
+          "mean": 14.621894736842107,
+          "sd": 6.282601070458503,
+          "median": 13.284,
+          "q1": 12.526,
+          "q3": 14.154
+        },
+        "x2": {
+          "n": 20,
+          "mean": 8.7,
+          "sd": 4.867723989926428,
+          "median": 8.5,
+          "q1": 4.75,
+          "q3": 12.25
+        }
+      }
+    }
+  }
+}

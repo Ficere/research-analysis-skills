@@ -1,0 +1,48 @@
+{
+  "schema": "statistical-figures-manifest/1.0",
+  "case_id": "SYN-STAT-01",
+  "figures": [
+    {
+      "figure_id": "fig_a1",
+      "analysis_id": "A1",
+      "kind": "two_group",
+      "file": "figures/fig_a1.svg",
+      "title": "A1 — y by group",
+      "caption": "Group means of y by group with 95% CI error bars; Student t-test, p=<0.001, hedges_g=-3.219.",
+      "svg_bytes": 3004
+    },
+    {
+      "figure_id": "fig_a2",
+      "analysis_id": "A2",
+      "kind": "multi_group",
+      "file": "figures/fig_a2.svg",
+      "title": "A2 — y by group",
+      "caption": "Group means of y by group with 95% CI error bars; Kruskal-Wallis H test (tie-corrected), p=<0.001, epsilon_squared=0.889.",
+      "svg_bytes": 3674
+    },
+    {
+      "figure_id": "fig_a3",
+      "analysis_id": "A3",
+      "kind": "correlation",
+      "file": "figures/fig_a3.svg",
+      "title": "A3 — x1 vs y",
+      "caption": "Scatter of y vs x1 (n=57) with least-squares line; rho=0.953, p=<0.001.",
+      "svg_bytes": 6606
+    },
+    {
+      "figure_id": "fig_a4",
+      "analysis_id": "A4",
+      "kind": "association",
+      "file": "figures/fig_a4.svg",
+      "title": "A4 — cat x resp",
+      "caption": "Row-percentage distribution of ['no', 'yes'] across levels of ['high', 'low']; Chi-square test of independence, p=<0.001, Cramer's V=0.600.",
+      "svg_bytes": 2978
+    }
+  ],
+  "n_figures": 4,
+  "notes": [
+    "figures are pure-SVG text renderings of the same estimates reported in the tables",
+    "error bars are 95% confidence intervals of the mean",
+    "no binary images are produced by this skill"
+  ]
+}

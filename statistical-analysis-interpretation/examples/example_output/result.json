@@ -1,0 +1,78 @@
+{
+  "case_id": "SYN-STAT-01",
+  "status": "ok",
+  "summary": "Dataset data.csv (61 rows raw, 60 rows analysed); 6 variable(s); 4 test(s) planned (4 ok, 0 not testable); 4 significant before / 4 after Holm adjustment; 4 figure(s).",
+  "counts": {
+    "rows_raw": 61,
+    "rows_analysis": 60,
+    "variables": 6,
+    "tests": 4,
+    "tests_ok": 4,
+    "not_testable": 0,
+    "significant": 4,
+    "significant_adj_holm": 4,
+    "figures": 4
+  },
+  "alpha": 0.05,
+  "correction": "holm",
+  "contract": {
+    "descriptives": "results/descriptives.json",
+    "inferential_tests": "results/inferential_tests.json",
+    "effect_sizes": "results/effect_sizes.json",
+    "report": "results/report.md",
+    "figures": "results/figure_manifest.json"
+  },
+  "files": [
+    "analysis_plan.json",
+    "analysis_results.json",
+    "assumptions.json",
+    "clean_data.csv",
+    "cleaning_log.json",
+    "data_snapshot.json",
+    "descriptive_table.csv",
+    "descriptives.json",
+    "effect_sizes.json",
+    "figure_manifest.json",
+    "figures/fig_a1.svg",
+    "figures/fig_a2.svg",
+    "figures/fig_a3.svg",
+    "figures/fig_a4.svg",
+    "inferential_tests.json",
+    "reproducibility.json",
+    "result.json",
+    "results/descriptives.json",
+    "results/effect_sizes.json",
+    "results/figure_manifest.json",
+    "results/inferential_tests.json",
+    "results/report.md",
+    "statistics_report.md",
+    "tests_table.csv"
+  ],
+  "limitations": [
+    "Only /input data and the declared data dictionary were used; units are not invented.",
+    "Missing values are not imputed; analyses use available cases and report n.",
+    "Normality/variance tests are approximations appropriate to the sample size; nonparametric fallbacks are selected automatically.",
+    "Correlation and group differences are associations, not causal effects; unmeasured confounding is not addressed.",
+    "Outliers are flagged statistically, not verified as data errors; bootstrap CIs use fixed seeds (1000 reps)."
+  ],
+  "run": {
+    "skill": "statistical-analysis-interpretation",
+    "generated_at": "2026-12-19T00:25:26Z",
+    "workflow": [
+      "probe_env.py",
+      "read_case.py",
+      "load_data.py",
+      "make_plan.py",
+      "clean_data.py",
+      "analyze.py",
+      "make_figures.py",
+      "assemble_outputs.py",
+      "validate_output.py"
+    ]
+  },
+  "descriptives": "results/descriptives.json",
+  "inferential_tests": "results/inferential_tests.json",
+  "effect_sizes": "results/effect_sizes.json",
+  "report": "results/report.md",
+  "figures": "results/figure_manifest.json"
+}

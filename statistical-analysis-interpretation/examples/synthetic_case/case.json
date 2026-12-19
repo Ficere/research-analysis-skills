@@ -1,0 +1,97 @@
+{
+  "case_id": "SYN-STAT-01",
+  "title": "Synthetic statistical-analysis selfcheck (not a real benchmark case)",
+  "research_question": "Does outcome y differ between groups A and B, and across A/B/C? Is x1 correlated with y, and is cat associated with resp?",
+  "data_file": "data.csv",
+  "alpha": 0.05,
+  "correction": "holm",
+  "seed": 20240101,
+  "id_column": "id",
+  "data_dictionary": {
+    "id": {
+      "description": "row identifier",
+      "type": "id"
+    },
+    "group": {
+      "description": "experimental group",
+      "type": "categorical",
+      "allowed_values": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "y": {
+      "description": "primary outcome score",
+      "unit": "score",
+      "type": "numeric",
+      "range": [
+        0,
+        100
+      ]
+    },
+    "x1": {
+      "description": "correlated covariate",
+      "unit": "units",
+      "type": "numeric"
+    },
+    "x2": {
+      "description": "unrelated covariate",
+      "unit": "units",
+      "type": "numeric"
+    },
+    "cat": {
+      "description": "categorical factor",
+      "type": "categorical",
+      "allowed_values": [
+        "low",
+        "high"
+      ]
+    },
+    "resp": {
+      "description": "binary response",
+      "type": "categorical",
+      "allowed_values": [
+        "no",
+        "yes"
+      ]
+    }
+  },
+  "analysis_plan": [
+    {
+      "analysis_id": "A1",
+      "kind": "two_group",
+      "outcome": "y",
+      "group": "group",
+      "groups": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "analysis_id": "A2",
+      "kind": "multi_group",
+      "outcome": "y",
+      "group": "group"
+    },
+    {
+      "analysis_id": "A3",
+      "kind": "correlation",
+      "x": "x1",
+      "y": "y"
+    },
+    {
+      "analysis_id": "A4",
+      "kind": "association",
+      "x": "cat",
+      "y": "resp"
+    }
+  ],
+  "output_contract": {
+    "descriptives": "results/descriptives.json",
+    "inferential_tests": "results/inferential_tests.json",
+    "effect_sizes": "results/effect_sizes.json",
+    "report": "results/report.md",
+    "figures": "results/figure_manifest.json"
+  }
+}

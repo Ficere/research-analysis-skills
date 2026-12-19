@@ -1,0 +1,86 @@
+{
+  "schema": "statistical-reproducibility/1.0",
+  "case_id": "SYN-STAT-01",
+  "python": "3.14.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "engine": "statlib.py (pure Python stdlib)",
+  "network_used": false,
+  "seed": 20240101,
+  "bootstrap_reps": 1000,
+  "input": {
+    "file": "data.csv",
+    "sha256": "8e5ebb460f05fdb7843dab0d83a2bee7d5dad7187cc8dbe9ea1a902aa216cec9",
+    "kind": "file",
+    "table": null
+  },
+  "n_rows_raw": 61,
+  "n_rows_analysis": 60,
+  "scripts": [
+    {
+      "name": "statlib.py",
+      "sha256": "e3598f33c9eb31f67ab083af729676cf7a0d6f45c99637bfc389596cd538018d",
+      "bytes": 40107
+    },
+    {
+      "name": "load_data.py",
+      "sha256": "40e9781fd28be7b79576dabf76aa6d4d8cfd63a29a5ba0cf3d43d9a03216e1a3",
+      "bytes": 13303
+    },
+    {
+      "name": "make_plan.py",
+      "sha256": "d58c5877397135ed35c5a6abc9874cae027aa6d3381842e06392ab356c0f4398",
+      "bytes": 16326
+    },
+    {
+      "name": "clean_data.py",
+      "sha256": "c30b77771476d1c89205db265f21cf605b6ebd59df25eeaa430cd388a5a57f3e",
+      "bytes": 13642
+    },
+    {
+      "name": "analyze.py",
+      "sha256": "2ad35f77cd723db7da2bc6a817af1d555a775d676a3b44be2a7d3965bc9edb10",
+      "bytes": 53096
+    },
+    {
+      "name": "make_figures.py",
+      "sha256": "44c70b9b77af624a0f7b01c3eaaf5d2fbdf058da5a72f5803274f50d6a8bee85",
+      "bytes": 14558
+    },
+    {
+      "name": "assemble_outputs.py",
+      "sha256": "732c67ca0d2fb2b7d90cab8b6a2ee7104e9801c9320eed9abfc77a1187aaeea7",
+      "bytes": 33698
+    },
+    {
+      "name": "validate_output.py",
+      "sha256": "723cde221209fc9daced8b9311ee8e5f96ee99b56beffe552f3c53c020d0e824",
+      "bytes": 17435
+    }
+  ],
+  "workflow": [
+    "probe_env.py",
+    "read_case.py",
+    "load_data.py",
+    "make_plan.py",
+    "clean_data.py",
+    "analyze.py",
+    "make_figures.py",
+    "assemble_outputs.py",
+    "validate_output.py"
+  ],
+  "determinism": "all computations are deterministic; bootstrap uses fixed derived seeds; rerunning gives identical numbers",
+  "method_notes": [
+    "t CDF / critical values via regularized incomplete beta; chi-square/F via incomplete gamma/beta",
+    "normality: D'Agostino-Pearson (n>=20), Shapiro-Francia with Royston (1993) p approximation (n<20)",
+    "variance homogeneity: Brown-Forsythe (ANOVA on |x - group median|)",
+    "nonparametric: Mann-Whitney U (normal approximation, tie + continuity corrected), Wilcoxon signed-rank, Kruskal-Wallis",
+    "multiple comparisons: Holm step-down and Benjamini-Hochberg FDR",
+    "effect-size CIs: percentile bootstrap with fixed seeds (1000 reps); correlations: Fisher z"
+  ],
+  "env_snapshot": {
+    "python": "3.14.6",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "stdlib_only": true,
+    "network_used": false
+  }
+}

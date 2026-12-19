@@ -1,0 +1,172 @@
+{
+  "schema": "statistical-assumptions/1.0",
+  "case_id": "SYN-STAT-01",
+  "alpha": 0.05,
+  "tests": [
+    {
+      "analysis_id": "A1",
+      "method": "Student t-test",
+      "alpha": 0.05,
+      "normality": [
+        {
+          "group": "A",
+          "n": 19,
+          "method": "Shapiro-Francia",
+          "statistic": 0.911125033574397,
+          "p": 1.0,
+          "passed": true,
+          "note": "small sample (n<20): Shapiro-Francia primary",
+          "secondary": {
+            "method": "D'Agostino-Pearson",
+            "statistic": 1.2630137714422276,
+            "p": 0.5317898504024844
+          }
+        },
+        {
+          "group": "B",
+          "n": 19,
+          "method": "Shapiro-Francia",
+          "statistic": 0.9147666173506342,
+          "p": 1.0,
+          "passed": true,
+          "note": "small sample (n<20): Shapiro-Francia primary",
+          "secondary": {
+            "method": "D'Agostino-Pearson",
+            "statistic": 2.380988952568441,
+            "p": 0.30407087105242125
+          }
+        }
+      ],
+      "variance": {
+        "valid": true,
+        "F": 0.2187987928067244,
+        "df1": 1,
+        "df2": 36,
+        "p": 0.6427761247297803,
+        "method": "Brown-Forsythe (Levene on medians)"
+      },
+      "conclusion": "normality tested per group; variance homogeneity tested with Brown-Forsythe",
+      "normality_conclusion": "all groups normal",
+      "variance_conclusion": "homogeneous (p=0.643)"
+    },
+    {
+      "analysis_id": "A2",
+      "method": "Kruskal-Wallis H test (tie-corrected)",
+      "alpha": 0.05,
+      "normality": [
+        {
+          "group": "A",
+          "n": 19,
+          "method": "Shapiro-Francia",
+          "statistic": 0.911125033574397,
+          "p": 1.0,
+          "passed": true,
+          "note": "small sample (n<20): Shapiro-Francia primary",
+          "secondary": {
+            "method": "D'Agostino-Pearson",
+            "statistic": 1.2630137714422276,
+            "p": 0.5317898504024844
+          }
+        },
+        {
+          "group": "B",
+          "n": 19,
+          "method": "Shapiro-Francia",
+          "statistic": 0.9147666173506342,
+          "p": 1.0,
+          "passed": true,
+          "note": "small sample (n<20): Shapiro-Francia primary",
+          "secondary": {
+            "method": "D'Agostino-Pearson",
+            "statistic": 2.380988952568441,
+            "p": 0.30407087105242125
+          }
+        },
+        {
+          "group": "C",
+          "n": 20,
+          "method": "D'Agostino-Pearson",
+          "statistic": 49.27111459939432,
+          "p": 1.9994631574176783e-11,
+          "passed": false,
+          "note": "n>=20: D'Agostino-Pearson primary; Shapiro-Francia recorded as secondary",
+          "secondary": {
+            "method": "Shapiro-Francia",
+            "statistic": 0.30263105168029575,
+            "p": 1.0
+          }
+        }
+      ],
+      "variance": {
+        "valid": true,
+        "F": 0.9619456918027504,
+        "df1": 2,
+        "df2": 55,
+        "p": 0.3884838554947784,
+        "method": "Brown-Forsythe (Levene on medians)"
+      },
+      "conclusion": "normality per group; Brown-Forsythe for homogeneous variance",
+      "normality_conclusion": "normality not established",
+      "variance_conclusion": "homogeneous (p=0.388)"
+    },
+    {
+      "analysis_id": "A3",
+      "method": "Spearman rank correlation",
+      "alpha": 0.05,
+      "normality": [
+        {
+          "group": "x1",
+          "n": 57,
+          "method": "D'Agostino-Pearson",
+          "statistic": 97.502613050522,
+          "p": 6.723208665803349e-22,
+          "passed": false,
+          "note": "n>=20: D'Agostino-Pearson primary; Shapiro-Francia recorded as secondary",
+          "secondary": {
+            "method": "Shapiro-Francia",
+            "statistic": 0.5086730482536206,
+            "p": 1.5685230891904212e-12
+          }
+        },
+        {
+          "group": "y",
+          "n": 57,
+          "method": "D'Agostino-Pearson",
+          "statistic": 97.60150467154216,
+          "p": 6.398859107989022e-22,
+          "passed": false,
+          "note": "n>=20: D'Agostino-Pearson primary; Shapiro-Francia recorded as secondary",
+          "secondary": {
+            "method": "Shapiro-Francia",
+            "statistic": 0.503044289577169,
+            "p": 1.3176126856251358e-12
+          }
+        }
+      ],
+      "variance": {
+        "valid": null,
+        "note": "not applicable to correlation"
+      },
+      "conclusion": "normality of both variables checked; linearity and no influential outliers are assumed but not formally tested",
+      "normality_conclusion": "normality not established",
+      "variance_conclusion": ""
+    },
+    {
+      "analysis_id": "A4",
+      "method": "Chi-square test of independence",
+      "alpha": 0.05,
+      "normality": [],
+      "variance": {
+        "valid": null,
+        "note": "not applicable to categorical data"
+      },
+      "conclusion": "expected-count rule checked; independent observations assumed",
+      "normality_conclusion": "",
+      "variance_conclusion": "expected counts: min=15.00, cells<5=0/4"
+    }
+  ],
+  "n": 4,
+  "notes": [
+    "normality: D'Agostino-Pearson (n>=20) or Shapiro-Francia (n<20); homogeneity: Brown-Forsythe/Levene on medians"
+  ]
+}
